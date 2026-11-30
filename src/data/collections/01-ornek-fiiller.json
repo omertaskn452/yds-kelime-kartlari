@@ -31,6 +31,6 @@
     { "en": "sustain", "tr": "sürdürmek, devam ettirmek" },
     { "en": "undergo", "tr": "geçirmek, maruz kalmak" },
     { "en": "undermine", "tr": "zayıflatmak, baltalamak" },
-    { "en": "yield", "tr": "(sonuç, ürün) vermek; boyun eğmek" }
+    { "en": "yield", "tr": ["(sonuç, ürün) vermek", "boyun eğmek"] }
   ]
 }

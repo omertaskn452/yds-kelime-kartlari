@@ -1,4 +1,5 @@
 import { Check, Cross, Restart, ArrowLeft } from './Icons.jsx'
+import { meaningsText } from '../lib/words.js'
 
 const RADIUS = 58
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
@@ -88,7 +89,7 @@ export default function Result({ deck, results, review, onReviewWrong, onRestart
             {wrongWords.map(w => (
               <li key={w.id}>
                 <span className="wl-en">{w.en}</span>
-                <span className="wl-tr">{w.tr}</span>
+                <span className="wl-tr">{meaningsText(w.tr)}</span>
               </li>
             ))}
           </ul>

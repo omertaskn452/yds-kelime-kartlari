@@ -135,6 +135,7 @@ export default function Study({ collection, onExit, onFinish }) {
 
   const [fromKey, toKey] = direction === 'en-tr' ? ['en', 'tr'] : ['tr', 'en']
   const card = deck[idx]
+  const sides = card ? { en: [card.en], tr: card.tr } : null
 
   return (
     <div className="page study">
@@ -210,8 +211,8 @@ export default function Study({ collection, onExit, onFinish }) {
 
           <FlashCard
             key={`${round}-${idx}`}
-            front={card[fromKey]}
-            back={card[toKey]}
+            front={sides[fromKey]}
+            back={sides[toKey]}
             frontLabel={LABELS[fromKey]}
             backLabel={LABELS[toKey]}
             flipped={flipped}

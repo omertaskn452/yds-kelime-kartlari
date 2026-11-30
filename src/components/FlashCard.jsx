@@ -1,24 +1,41 @@
-function sizeClass(text) {
-  if (text.length > 40) return 'xlong'
-  if (text.length > 20) return 'long'
+function sizeClass(lines) {
+  const total = lines.join('; ').length
+  if (lines.length > 1) return lines.length >= 3 || total > 50 ? 'xlong' : 'long'
+  if (total > 40) return 'xlong'
+  if (total > 20) return 'long'
   return ''
 }
 
-// The parent gives a new `key` for every card, so a new card always
-// starts on its front side without a reverse flip animation.
+// One meaning → plain text. Several meanings → numbered list.
+function FaceText({ lines }) {
+  const cls = `face-text ${sizeClass(lines)}`
+  if (lines.length === 1) return <span className={cls}>{lines[0]}</span>
+  return (
+    <ol className={`${cls} meanings`}>
+      {lines.map((line, i) => <li key={i}>{line}</li>)}
+    </ol>
+  )
+}
+
+// `front` and `back` are lists of lines. The parent gives a new `key` for
+// every card, so a new card always starts on its front side without a
+// reverse flip animation.
 export default function FlashCard({ front, back, frontLabel, backLabel, flipped, onFlip }) {
+  const frontText = front.join('; ')
+  const backText = back.join('; ')
+
   return (
     <div className="card-stage">
       <div
         className={`flashcard${flipped ? ' is-flipped' : ''}`}
         role="button"
         tabIndex={0}
-        aria-label={flipped ? `${backLabel}: ${back}` : `${frontLabel}: ${front}`}
+        aria-label={flipped ? `${backLabel}: ${backText}` : `${frontLabel}: ${frontText}`}
         onClick={onFlip}
       >
         <div className="face face-front">
           <span className="face-label">{frontLabel}</span>
-          <span className={`face-text ${sizeClass(front)}`}>{front}</span>
+          <FaceText lines={front} />
           <span className="face-hint">
             <span className="only-touch">Çevirmek için dokun</span>
             <span className="only-pointer">Çevirmek için tıkla</span>
@@ -26,8 +43,8 @@ export default function FlashCard({ front, back, frontLabel, backLabel, flipped,
         </div>
         <div className="face face-back">
           <span className="face-label">{backLabel}</span>
-          <span className={`face-text ${sizeClass(back)}`}>{back}</span>
-          <span className="face-hint face-hint-small">{front}</span>
+          <FaceText lines={back} />
+          <span className="face-hint face-hint-small">{frontText}</span>
         </div>
       </div>
     </div>
