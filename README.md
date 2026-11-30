@@ -3,6 +3,10 @@
 YDS çalışması için basit bir kelime kartı uygulaması. React + Vite ile yazıldı,
 telefonda ve bilgisayarda tarayıcıdan çalışır.
 
+**Canlı adres:** https://omertaskn452.github.io/yds-kelime-kartlari/
+
+`main` dalına her push'ta GitHub Actions siteyi yeniden derleyip yayınlar.
+
 - Ana ekranda koleksiyonlar listelenir, birine dokununca kartlar hemen başlar.
 - Yön seçimi: **EN → TR** veya **TR → EN**.
 - Kart sayısı: **20 / 30 / 50 / 100 / Tümü** (kartlar her turda karışık gelir).
