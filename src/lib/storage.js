@@ -18,3 +18,11 @@ export function save(key, value) {
     // ignore
   }
 }
+
+export function remove(key) {
+  try {
+    localStorage.removeItem(PREFIX + key)
+  } catch {
+    // ignore
+  }
+}
