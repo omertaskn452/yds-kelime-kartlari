@@ -11,13 +11,20 @@ telefonda ve bilgisayarda tarayıcıdan çalışır.
 - Yön seçimi: **EN → TR** veya **TR → EN**.
 - Kart sayısı: **20 / 30 / 50 / 100 / Tümü** (kartlar her turda karışık gelir).
 - Kartı çevirdikten sonra **Doğru** veya **Yanlış** ile kendin işaretlersin.
-- Tur sonunda doğru/yanlış sayısı, yüzde ve yanlış kelimelerin listesi gelir.
-  **Yanlışları tekrar et** ile sadece yanlışlar tekrar sorulur.
+- Emin değilsen kartı çevirmeden **Boş** bırakırsın. Kartı çevirdikten sonra
+  (cevabı gördüğün için) Boş seçilemez.
+- Boş bıraktığın kart varsa tur sonunda **"Şimdi çözmek ister misin?"** diye
+  sorulur. Boş kartlar aynı turda tekrar gelir ve cevapların o turun sonucuna
+  sayılır. **Sonuca geç** ile bu adımı atlayabilirsin.
+- Tur sonunda doğru/yanlış/boş sayısı, yüzde ve yanlış ve boş kelimelerin
+  listesi gelir. Boş kart, sınavdaki gibi puan getirmez.
+  **Yanlışları tekrar et** ile sadece yanlışlar, **Boşları çöz** ile sadece
+  boşlar tekrar sorulur.
 - Bir kelimenin birden fazla anlamı olabilir; kartta numaralı liste olarak görünür.
 - Uygulamanın içinden koleksiyon oluşturulur, kelime eklenir, düzenlenir ve silinir.
 - Seçilen yön ve kart sayısı tarayıcıda hatırlanır.
 
-Klavye: `Boşluk` çevir · `←` yanlış · `→` doğru · `Z` geri al.
+Klavye: `Boşluk` çevir · `←` yanlış · `↓` veya `B` boş · `→` doğru · `Z` geri al.
 
 ## Kelime formatı
 

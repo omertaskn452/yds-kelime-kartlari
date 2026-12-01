@@ -38,6 +38,11 @@ export const Cross = p => (
   <Svg {...p}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></Svg>
 )
 
+// An empty answer bubble, like on an exam answer sheet.
+export const Blank = p => (
+  <Svg {...p}><circle cx="12" cy="12" r="8" strokeDasharray="3.2 3.08" /></Svg>
+)
+
 export const Undo = p => (
   <Svg {...p}><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-4" /></Svg>
 )

@@ -370,9 +370,10 @@ button:disabled { cursor: not-allowed; }
 }
 .progress-count strong { color: var(--text); }
 .tally { display: inline-flex; gap: 14px; font-weight: 600; }
-.tally-ok, .tally-err { display: inline-flex; align-items: center; gap: 4px; }
+.tally-ok, .tally-err, .tally-skip { display: inline-flex; align-items: center; gap: 4px; }
 .tally-ok { color: var(--ok); }
 .tally-err { color: var(--err); }
+.tally-skip { color: var(--text-dim); }
 .progress-track {
   display: flex;
   height: 6px;
@@ -383,6 +384,7 @@ button:disabled { cursor: not-allowed; }
 .seg { height: 100%; animation: grow 0.25s ease-out both; transform-origin: left; }
 .seg.ok { background: var(--ok); }
 .seg.err { background: var(--err); }
+.seg.skip { background: var(--text-faint); }
 
 /* flashcard */
 .card-stage {
@@ -512,8 +514,8 @@ button:disabled { cursor: not-allowed; }
 /* answer buttons */
 .answer-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: 1fr minmax(0, 0.72fr) 1fr;
+  gap: 10px;
 }
 .answer {
   height: 60px;
@@ -546,6 +548,19 @@ button:disabled { cursor: not-allowed; }
   background: rgba(52, 211, 153, 0.2);
   box-shadow: 0 8px 24px rgba(52, 211, 153, 0.15);
 }
+.answer-skip {
+  gap: 6px;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.answer-skip:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-3);
+}
+/* The answer was seen, so the card can no longer be left blank. */
+.answer-skip:disabled { opacity: 0.3; }
+.answer:disabled:active { transform: none; }
 
 .sub-row {
   display: flex;
@@ -658,6 +673,32 @@ kbd {
 }
 .stat-ok .stat-num { color: var(--ok); }
 .stat-err .stat-num { color: var(--err); }
+.stat-skip .stat-num { color: var(--text-dim); }
+.result-stats.four { grid-template-columns: repeat(4, 1fr); }
+
+/* question after a pass with blank cards */
+.bp-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  color: var(--text-dim);
+  background: var(--surface-3);
+  border-radius: 50%;
+}
+.bp-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+}
+.blank-prompt .result-msg { margin-top: -10px; }
+.bp-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-faint);
+  text-align: center;
+}
 
 .result-actions {
   display: flex;

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import FlashCard from './FlashCard.jsx'
 import Segmented from './Segmented.jsx'
 import Result from './Result.jsx'
-import { buildDeck } from '../lib/deck.js'
+import BlankPrompt from './BlankPrompt.jsx'
+import { buildDeck, shuffle } from '../lib/deck.js'
 import { load, save } from '../lib/storage.js'
-import { ArrowLeft, Check, Cross, Restart, Undo } from './Icons.jsx'
+import { ArrowLeft, Blank, Check, Cross, Restart, Undo } from './Icons.jsx'
 
 const COUNT_OPTIONS = [
   { value: 20, label: '20' },
@@ -36,27 +37,56 @@ function blurTarget(e) {
   e.currentTarget.blur()
 }
 
+// One round of study.
+// - answers: one value per card in `deck`: 'ok' (doğru), 'err' (yanlış),
+//   'skip' (boş) or null (not answered yet).
+// - order: the cards of the current pass, as indexes into `deck`. Pass 1
+//   shows all cards. A later pass shows only the cards left blank, and its
+//   answers replace "boş" in the same round.
+// - history: one entry per answer in this pass, for "Geri al".
+// - phase: 'cards' → 'ask' (the pass ended with blank cards) → 'result'.
+function newRun(deck, review = false) {
+  return {
+    deck,
+    review,
+    answers: deck.map(() => null),
+    order: deck.map((_, i) => i),
+    pass: 1,
+    pos: 0,
+    history: [],
+    phase: 'cards',
+  }
+}
+
+function countAnswers(answers) {
+  const tally = { ok: 0, err: 0, skip: 0 }
+  for (const a of answers) if (a) tally[a]++
+  return tally
+}
+
 export default function Study({ collection, onExit, onFinish }) {
   const [direction, setDirection] = useState(savedDirection)
   const [count, setCount] = useState(savedCount)
-  const [deck, setDeck] = useState(() => buildDeck(collection.words, count))
+  const [run, setRun] = useState(() => newRun(buildDeck(collection.words, count)))
   const [round, setRound] = useState(0)
-  const [review, setReview] = useState(false)
-  const [idx, setIdx] = useState(0)
-  const [results, setResults] = useState([]) // true = doğru, false = yanlış
   const [flipped, setFlipped] = useState(false)
+  // True when the back of this card was shown. Then the answer is known, so
+  // the card can no longer be left blank.
+  const [seen, setSeen] = useState(false)
 
-  const done = deck.length > 0 && idx >= deck.length
-  const correct = results.filter(Boolean).length
-  const wrong = results.length - correct
+  const { deck, answers, order, pos, phase, review } = run
+  const tally = countAnswers(answers)
+  const blankPass = run.pass > 1
+
+  function resetCard(wasSeen = false) {
+    setFlipped(false)
+    setSeen(wasSeen)
+  }
 
   function startRound(words, n, isReview = false) {
-    setDeck(buildDeck(words, n))
-    setReview(isReview)
-    setIdx(0)
-    setResults([])
-    setFlipped(false)
+    setRun(newRun(buildDeck(words, n), isReview))
     setRound(r => r + 1)
+    resetCard()
     window.scrollTo(0, 0)
   }
 
@@ -76,54 +106,100 @@ export default function Study({ collection, onExit, onFinish }) {
     setFlipped(false)
   }
 
-  function mark(isCorrect) {
-    if (done) return
-    setResults(r => (r.length < deck.length ? [...r, isCorrect] : r))
-    setIdx(i => Math.min(i + 1, deck.length))
-    setFlipped(false)
+  function flip() {
+    setFlipped(f => !f)
+    setSeen(true)
+  }
+
+  function answer(value) {
+    if (phase !== 'cards') return
+    if (value === 'skip' && seen) return
+    setRun(r => {
+      if (r.phase !== 'cards') return r
+      const card = r.order[r.pos]
+      const next = r.answers.slice()
+      next[card] = value
+      const nextPos = r.pos + 1
+      let nextPhase = 'cards'
+      if (nextPos >= r.order.length) nextPhase = next.includes('skip') ? 'ask' : 'result'
+      return {
+        ...r,
+        answers: next,
+        history: [...r.history, { card, prev: r.answers[card], seen }],
+        pos: nextPos,
+        phase: nextPhase,
+      }
+    })
+    resetCard()
   }
 
   function undo() {
-    if (idx === 0 || done) return
-    setResults(r => r.slice(0, -1))
-    setIdx(i => Math.max(i - 1, 0))
-    setFlipped(false)
+    if (phase !== 'cards' || run.history.length === 0) return
+    const last = run.history[run.history.length - 1]
+    setRun(r => {
+      if (r.phase !== 'cards' || r.history.length === 0) return r
+      const entry = r.history[r.history.length - 1]
+      const next = r.answers.slice()
+      next[entry.card] = entry.prev
+      return { ...r, answers: next, history: r.history.slice(0, -1), pos: r.pos - 1 }
+    })
+    resetCard(last.seen)
+  }
+
+  // Show the blank cards again, in a new order, in the same round.
+  function solveBlanks() {
+    const blanks = answers.flatMap((a, i) => (a === 'skip' ? [i] : []))
+    if (blanks.length === 0) return
+    const nextOrder = shuffle(blanks)
+    setRun(r => ({ ...r, order: nextOrder, pass: r.pass + 1, pos: 0, history: [], phase: 'cards' }))
+    resetCard()
+    window.scrollTo(0, 0)
+  }
+
+  function showResult() {
+    setRun(r => ({ ...r, phase: 'result' }))
+    window.scrollTo(0, 0)
   }
 
   function reviewWrong() {
-    const wrongWords = deck.filter((_, i) => results[i] === false)
+    const wrongWords = deck.filter((_, i) => answers[i] === 'err')
     if (wrongWords.length > 0) startRound(wrongWords, 'all', true)
   }
 
-  // Save the result of a normal round once, when it ends.
-  const reportedRound = useRef(-1)
+  // Save the result of a normal round when its result screen opens. Blank
+  // cards solved later from the result screen update it again.
+  const reported = useRef('')
   useEffect(() => {
-    if (done && !review && reportedRound.current !== round) {
-      reportedRound.current = round
-      onFinish({ correct, total: deck.length, at: Date.now() })
+    const key = `${round}:${run.pass}`
+    if (phase === 'result' && !review && reported.current !== key) {
+      reported.current = key
+      onFinish({ correct: tally.ok, total: deck.length, at: Date.now() })
     }
-  }, [done, review, round, correct, deck.length, onFinish])
+  }, [phase, review, round, run.pass, tally.ok, deck.length, onFinish])
 
-  // Keyboard: Space/Enter flip, ← wrong, → right, Backspace/Z undo.
+  // Keyboard: Space/Enter/↑ flip, ← wrong, ↓/B blank, → right, Backspace/Z undo.
   useEffect(() => {
     function onKey(e) {
-      if (done || e.ctrlKey || e.metaKey || e.altKey) return
+      if (phase !== 'cards' || e.ctrlKey || e.metaKey || e.altKey) return
       const t = e.target
       const onCardOrPage =
         t === document.body || (t instanceof HTMLElement && t.classList.contains('flashcard'))
 
       if ((e.key === ' ' || e.key === 'Enter') && onCardOrPage) {
         e.preventDefault()
-        setFlipped(f => !f)
-      } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        flip()
+      } else if (e.key === 'ArrowUp') {
         e.preventDefault()
-        setFlipped(f => !f)
+        flip()
       } else if (e.key === 'ArrowLeft' || e.key === '1') {
         e.preventDefault()
-        mark(false)
+        answer('err')
       } else if (e.key === 'ArrowRight' || e.key === '2') {
         e.preventDefault()
-        mark(true)
+        answer('ok')
+      } else if (e.key === 'ArrowDown' || e.key === 'b' || e.key === 'B') {
+        e.preventDefault()
+        answer('skip')
       } else if (e.key === 'Backspace' || e.key === 'z' || e.key === 'Z') {
         e.preventDefault()
         undo()
@@ -134,8 +210,12 @@ export default function Study({ collection, onExit, onFinish }) {
   })
 
   const [fromKey, toKey] = direction === 'en-tr' ? ['en', 'tr'] : ['tr', 'en']
-  const card = deck[idx]
+  const card = phase === 'cards' ? deck[order[pos]] : null
   const sides = card ? { en: [card.en], tr: card.tr } : null
+
+  let kicker = 'Koleksiyon'
+  if (review) kicker = 'Yanlışları tekrar'
+  if (blankPass && phase === 'cards') kicker = 'Boş kartlar'
 
   return (
     <div className="page study">
@@ -149,7 +229,7 @@ export default function Study({ collection, onExit, onFinish }) {
           <ArrowLeft />
         </button>
         <div className="topbar-title">
-          <span className="topbar-kicker">{review ? 'Yanlışları tekrar' : 'Koleksiyon'}</span>
+          <span className="topbar-kicker">{kicker}</span>
           <h1>{collection.name}</h1>
         </div>
         <button
@@ -177,58 +257,74 @@ export default function Study({ collection, onExit, onFinish }) {
         />
       </div>
 
-      {done ? (
+      {phase === 'result' && (
         <Result
           deck={deck}
-          results={results}
+          answers={answers}
           review={review}
           onReviewWrong={reviewWrong}
+          onSolveBlanks={solveBlanks}
           onRestart={restart}
           onExit={onExit}
         />
-      ) : (
+      )}
+
+      {phase === 'ask' && (
+        <BlankPrompt blank={tally.skip} onSolve={solveBlanks} onShowResult={showResult} />
+      )}
+
+      {phase === 'cards' && (
         <>
           <div className="progress">
             <div className="progress-info">
               <span className="progress-count">
-                Kart <strong>{idx + 1}</strong> / {deck.length}
+                {blankPass ? 'Boş kart' : 'Kart'} <strong>{pos + 1}</strong> / {order.length}
               </span>
               <span className="tally">
-                <span className="tally-ok"><Check size={14} /> {correct}</span>
-                <span className="tally-err"><Cross size={14} /> {wrong}</span>
+                <span className="tally-ok" title="Doğru"><Check size={14} /> {tally.ok}</span>
+                <span className="tally-err" title="Yanlış"><Cross size={14} /> {tally.err}</span>
+                <span className="tally-skip" title="Boş"><Blank size={14} /> {tally.skip}</span>
               </span>
             </div>
             <div className="progress-track">
-              {results.map((ok, i) => (
+              {order.slice(0, pos).map((c, i) => (
                 <span
                   key={i}
-                  className={ok ? 'seg ok' : 'seg err'}
-                  style={{ width: `${100 / deck.length}%` }}
+                  className={`seg ${answers[c]}`}
+                  style={{ width: `${100 / order.length}%` }}
                 />
               ))}
             </div>
           </div>
 
           <FlashCard
-            key={`${round}-${idx}`}
+            key={`${round}-${run.pass}-${pos}`}
             front={sides[fromKey]}
             back={sides[toKey]}
             frontLabel={LABELS[fromKey]}
             backLabel={LABELS[toKey]}
             flipped={flipped}
-            onFlip={() => setFlipped(f => !f)}
+            onFlip={flip}
           />
 
           <div className="answer-row">
             <button
               className="answer answer-wrong"
-              onClick={e => { blurTarget(e); mark(false) }}
+              onClick={e => { blurTarget(e); answer('err') }}
             >
               <Cross size={22} /> Yanlış
             </button>
             <button
+              className="answer answer-skip"
+              onClick={e => { blurTarget(e); answer('skip') }}
+              disabled={seen}
+              title={seen ? 'Cevabı gördün. Doğru ya da yanlış seç.' : 'Boş bırak, tur sonunda çöz'}
+            >
+              <Blank size={20} /> Boş
+            </button>
+            <button
               className="answer answer-right"
-              onClick={e => { blurTarget(e); mark(true) }}
+              onClick={e => { blurTarget(e); answer('ok') }}
             >
               <Check size={22} /> Doğru
             </button>
@@ -238,12 +334,12 @@ export default function Study({ collection, onExit, onFinish }) {
             <button
               className="link-btn"
               onClick={e => { blurTarget(e); undo() }}
-              disabled={idx === 0}
+              disabled={run.history.length === 0}
             >
               <Undo size={16} /> Geri al
             </button>
             <span className="kbd-hint">
-              <kbd>Boşluk</kbd> çevir · <kbd>←</kbd> yanlış · <kbd>→</kbd> doğru
+              <kbd>Boşluk</kbd> çevir · <kbd>←</kbd> yanlış · <kbd>↓</kbd> boş · <kbd>→</kbd> doğru
             </span>
           </div>
         </>
