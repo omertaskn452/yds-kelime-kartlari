@@ -10,6 +10,18 @@ telefonda ve bilgisayarda tarayıcıdan çalışır.
 - Ana ekranda koleksiyonlar listelenir, birine dokununca kartlar hemen başlar.
 - Yön seçimi: **EN → TR** veya **TR → EN**.
 - Kart sayısı: **20 / 30 / 50 / 100 / Tümü** (kartlar her turda karışık gelir).
+- Bir tur üç gruptan karışık kurulur (**Tümü** hariç):
+  - **%70 görülmemiş** kelimeler (o cihazda hiç cevaplanmamış), rastgele.
+  - Kalan %30 görülmüş kelimeler. Bunun yaklaşık **%65'i son cevabı Yanlış
+    ya da Boş** olan kelimeler, gerisi son cevabı **Doğru** olan kelimeler.
+    Bu iki grupta en uzun süredir görülmeyen kelime önce gelir.
+  - 20 kartlık turda: 14 görülmemiş, 4 yanlış, 2 doğru.
+  - Bir grupta yeterli kelime yoksa boş yerler önce yanlışlardan, sonra
+    görülmemişlerden, en son doğrulardan doldurulur. Bütün kelimeler
+    görülünce turlar yaklaşık %65 yanlış, %35 doğru kelimeyle devam eder.
+  - Oranlar `src/lib/deck.js` içindeki `MIX` sabitindedir.
+  - Cevaplar sadece o cihazın tarayıcısında tutulur. Telefon ve bilgisayarın
+    ilerlemesi ayrıdır. **Geri al** kaydı da geri alır.
 - Kartı çevirdikten sonra **Doğru** veya **Yanlış** ile kendin işaretlersin.
 - Emin değilsen kartı çevirmeden **Boş** bırakırsın. Kartı çevirdikten sonra
   (cevabı gördüğün için) Boş seçilemez.

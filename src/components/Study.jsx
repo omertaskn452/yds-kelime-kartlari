@@ -4,6 +4,7 @@ import Segmented from './Segmented.jsx'
 import Result from './Result.jsx'
 import BlankPrompt from './BlankPrompt.jsx'
 import { buildDeck, shuffle } from '../lib/deck.js'
+import { getWordProgress, loadProgress, recordAnswer, setWordProgress } from '../lib/progress.js'
 import { load, save } from '../lib/storage.js'
 import { ArrowLeft, Blank, Check, Cross, Restart, Undo } from './Icons.jsx'
 
@@ -43,7 +44,8 @@ function blurTarget(e) {
 // - order: the cards of the current pass, as indexes into `deck`. Pass 1
 //   shows all cards. A later pass shows only the cards left blank, and its
 //   answers replace "boş" in the same round.
-// - history: one entry per answer in this pass, for "Geri al".
+// - history: one entry per answer in this pass, for "Geri al". It also keeps
+//   the word's saved progress from before the answer, so undo can restore it.
 // - phase: 'cards' → 'ask' (the pass ended with blank cards) → 'result'.
 function newRun(deck, review = false) {
   return {
@@ -67,7 +69,9 @@ function countAnswers(answers) {
 export default function Study({ collection, onExit, onFinish }) {
   const [direction, setDirection] = useState(savedDirection)
   const [count, setCount] = useState(savedCount)
-  const [run, setRun] = useState(() => newRun(buildDeck(collection.words, count)))
+  // A normal round mixes unseen, wrong and known words (see MIX in deck.js).
+  const mixedDeck = n => buildDeck(collection.words, n, loadProgress(collection.id))
+  const [run, setRun] = useState(() => newRun(mixedDeck(count)))
   const [round, setRound] = useState(0)
   const [flipped, setFlipped] = useState(false)
   // True when the back of this card was shown. Then the answer is known, so
@@ -83,21 +87,21 @@ export default function Study({ collection, onExit, onFinish }) {
     setSeen(wasSeen)
   }
 
-  function startRound(words, n, isReview = false) {
-    setRun(newRun(buildDeck(words, n), isReview))
+  function startRound(deck, isReview = false) {
+    setRun(newRun(deck, isReview))
     setRound(r => r + 1)
     resetCard()
     window.scrollTo(0, 0)
   }
 
   function restart() {
-    startRound(collection.words, count)
+    startRound(mixedDeck(count))
   }
 
   function changeCount(n) {
     setCount(n)
     save('count', n)
-    startRound(collection.words, n)
+    startRound(mixedDeck(n))
   }
 
   function changeDirection(d) {
@@ -114,9 +118,12 @@ export default function Study({ collection, onExit, onFinish }) {
   function answer(value) {
     if (phase !== 'cards') return
     if (value === 'skip' && seen) return
+    const card = order[pos]
+    const word = deck[card]
+    const prevProgress = getWordProgress(collection.id, word.en)
+    recordAnswer(collection.id, word.en, value)
     setRun(r => {
-      if (r.phase !== 'cards') return r
-      const card = r.order[r.pos]
+      if (r.phase !== 'cards' || r.order[r.pos] !== card) return r
       const next = r.answers.slice()
       next[card] = value
       const nextPos = r.pos + 1
@@ -125,7 +132,7 @@ export default function Study({ collection, onExit, onFinish }) {
       return {
         ...r,
         answers: next,
-        history: [...r.history, { card, prev: r.answers[card], seen }],
+        history: [...r.history, { card, prev: r.answers[card], seen, prevProgress }],
         pos: nextPos,
         phase: nextPhase,
       }
@@ -136,6 +143,7 @@ export default function Study({ collection, onExit, onFinish }) {
   function undo() {
     if (phase !== 'cards' || run.history.length === 0) return
     const last = run.history[run.history.length - 1]
+    setWordProgress(collection.id, deck[last.card].en, last.prevProgress)
     setRun(r => {
       if (r.phase !== 'cards' || r.history.length === 0) return r
       const entry = r.history[r.history.length - 1]
@@ -163,7 +171,7 @@ export default function Study({ collection, onExit, onFinish }) {
 
   function reviewWrong() {
     const wrongWords = deck.filter((_, i) => answers[i] === 'err')
-    if (wrongWords.length > 0) startRound(wrongWords, 'all', true)
+    if (wrongWords.length > 0) startRound(shuffle(wrongWords), true)
   }
 
   // Save the result of a normal round when its result screen opens. Blank
