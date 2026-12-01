@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import FlashCard from './FlashCard.jsx'
 import Segmented from './Segmented.jsx'
 import Result from './Result.jsx'
-import BlankPrompt from './BlankPrompt.jsx'
 import { buildDeck, shuffle } from '../lib/deck.js'
 import { getWordProgress, loadProgress, recordAnswer, setWordProgress } from '../lib/progress.js'
 import { load, save } from '../lib/storage.js'
@@ -42,11 +41,11 @@ function blurTarget(e) {
 // - answers: one value per card in `deck`: 'ok' (doğru), 'err' (yanlış),
 //   'skip' (boş) or null (not answered yet).
 // - order: the cards of the current pass, as indexes into `deck`. Pass 1
-//   shows all cards. A later pass shows only the cards left blank, and its
-//   answers replace "boş" in the same round.
+//   shows all cards. A later pass ("Boşları çöz" on the result page) shows
+//   only the cards left blank, and its answers replace "boş" in the same round.
 // - history: one entry per answer in this pass, for "Geri al". It also keeps
 //   the word's saved progress from before the answer, so undo can restore it.
-// - phase: 'cards' → 'ask' (the pass ended with blank cards) → 'result'.
+// - phase: 'cards' → 'result' when the cards of the pass are over.
 function newRun(deck, review = false) {
   return {
     deck,
@@ -127,14 +126,12 @@ export default function Study({ collection, onExit, onFinish }) {
       const next = r.answers.slice()
       next[card] = value
       const nextPos = r.pos + 1
-      let nextPhase = 'cards'
-      if (nextPos >= r.order.length) nextPhase = next.includes('skip') ? 'ask' : 'result'
       return {
         ...r,
         answers: next,
         history: [...r.history, { card, prev: r.answers[card], seen, prevProgress }],
         pos: nextPos,
-        phase: nextPhase,
+        phase: nextPos >= r.order.length ? 'result' : 'cards',
       }
     })
     resetCard()
@@ -161,11 +158,6 @@ export default function Study({ collection, onExit, onFinish }) {
     const nextOrder = shuffle(blanks)
     setRun(r => ({ ...r, order: nextOrder, pass: r.pass + 1, pos: 0, history: [], phase: 'cards' }))
     resetCard()
-    window.scrollTo(0, 0)
-  }
-
-  function showResult() {
-    setRun(r => ({ ...r, phase: 'result' }))
     window.scrollTo(0, 0)
   }
 
@@ -275,10 +267,6 @@ export default function Study({ collection, onExit, onFinish }) {
           onRestart={restart}
           onExit={onExit}
         />
-      )}
-
-      {phase === 'ask' && (
-        <BlankPrompt blank={tally.skip} onSolve={solveBlanks} onShowResult={showResult} />
       )}
 
       {phase === 'cards' && (

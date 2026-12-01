@@ -25,13 +25,17 @@ telefonda ve bilgisayarda tarayıcıdan çalışır.
 - Kartı çevirdikten sonra **Doğru** veya **Yanlış** ile kendin işaretlersin.
 - Emin değilsen kartı çevirmeden **Boş** bırakırsın. Kartı çevirdikten sonra
   (cevabı gördüğün için) Boş seçilemez.
-- Boş bıraktığın kart varsa tur sonunda **"Şimdi çözmek ister misin?"** diye
-  sorulur. Boş kartlar aynı turda tekrar gelir ve cevapların o turun sonucuna
-  sayılır. **Sonuca geç** ile bu adımı atlayabilirsin.
-- Tur sonunda doğru/yanlış/boş sayısı, yüzde ve yanlış ve boş kelimelerin
-  listesi gelir. Boş kart, sınavdaki gibi puan getirmez.
-  **Yanlışları tekrar et** ile sadece yanlışlar, **Boşları çöz** ile sadece
-  boşlar tekrar sorulur.
+- Tur sonunda sonuç sayfası gelir: yüzde ve doğru/yanlış/boş sayısı. Boş kart,
+  sınavdaki gibi puan getirmez.
+- Sonuç sayfasında iki ayrı bölüm olur:
+  - **Boşları çöz**: Boş kartlar aynı turda tekrar gelir ve cevapların o turun
+    sonucuna sayılır.
+  - **Yanlışları tekrar et**: Yanlışlar ayrı bir tekrar turunda sorulur. İlk
+    turun sonucu değişmez.
+- **Bu turdaki kelimeler** listesinde turdaki bütün kartlar, geliş sırasıyla
+  ve son cevabınla görünür: ✓ doğru, ✕ yanlış, ◌ boş. Boş kartların anlamı
+  gizlidir (hâlâ çözülebilirler); **Anlamı göster** ile açılır. Listenin
+  üstünde **Hepsi / Yanlış / Boş / Doğru** filtresi vardır.
 - Bir kelimenin birden fazla anlamı olabilir; kartta numaralı liste olarak görünür.
 - Uygulamanın içinden koleksiyon oluşturulur, kelime eklenir, düzenlenir ve silinir.
 - Seçilen yön ve kart sayısı tarayıcıda hatırlanır.

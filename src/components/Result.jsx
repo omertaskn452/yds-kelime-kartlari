@@ -1,5 +1,5 @@
 import { ArrowLeft, Blank, Check, Cross, Play, Restart } from './Icons.jsx'
-import { meaningsText } from '../lib/words.js'
+import RoundList from './RoundList.jsx'
 
 const RADIUS = 58
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
@@ -9,25 +9,6 @@ function messageFor(pct, wrong) {
   if (pct >= 80) return 'Çok iyi gidiyorsun.'
   if (pct >= 50) return `Fena değil. ${wrong > 0 ? 'Yanlışlara' : 'Boşlara'} bir daha bak.`
   return 'Biraz daha tekrar lazım.'
-}
-
-function WordList({ title, pillClass, words }) {
-  if (words.length === 0) return null
-  return (
-    <section className="wrong-list">
-      <h3>
-        {title} <span className={`pill ${pillClass}`}>{words.length}</span>
-      </h3>
-      <ul>
-        {words.map(w => (
-          <li key={w.id}>
-            <span className="wl-en">{w.en}</span>
-            <span className="wl-tr">{meaningsText(w.tr)}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
 }
 
 // answers: one value per card in `deck`: 'ok', 'err' or 'skip'.
@@ -42,14 +23,13 @@ export default function Result({
   onExit,
 }) {
   const total = deck.length
-  const wrongWords = deck.filter((_, i) => answers[i] === 'err')
-  const blankWords = deck.filter((_, i) => answers[i] === 'skip')
   const correct = answers.filter(a => a === 'ok').length
-  const wrong = wrongWords.length
-  const blank = blankWords.length
+  const wrong = answers.filter(a => a === 'err').length
+  const blank = answers.filter(a => a === 'skip').length
   const pct = total ? Math.round((correct / total) * 100) : 0
   const tone = pct >= 80 ? 'great' : pct >= 50 ? 'mid' : 'low'
-  const primary = wrong > 0 ? 'wrong' : blank > 0 ? 'blank' : 'restart'
+  // One main button: solve blanks first, then repeat wrong words, then a new round.
+  const primary = blank > 0 ? 'blank' : wrong > 0 ? 'wrong' : 'restart'
   const btnClass = key => (key === primary ? 'btn btn-primary' : 'btn')
 
   return (
@@ -105,16 +85,6 @@ export default function Result({
         </div>
 
         <div className="result-actions">
-          {wrong > 0 && (
-            <button className={btnClass('wrong')} onClick={onReviewWrong}>
-              <Cross size={16} /> Yanlışları tekrar et ({wrong})
-            </button>
-          )}
-          {blank > 0 && (
-            <button className={btnClass('blank')} onClick={onSolveBlanks}>
-              <Play size={16} /> Boşları çöz ({blank})
-            </button>
-          )}
           <button className={btnClass('restart')} onClick={onRestart}>
             <Restart size={16} /> Yeni tur
           </button>
@@ -124,8 +94,42 @@ export default function Result({
         </div>
       </div>
 
-      <WordList title="Yanlış işaretlediklerin" pillClass="pill-err" words={wrongWords} />
-      <WordList title="Boş bıraktıkların" pillClass="pill-soft" words={blankWords} />
+      {(blank > 0 || wrong > 0) && (
+        <div className="next-steps">
+          {blank > 0 && (
+            <section className="step-card step-skip">
+              <h3>
+                <Blank size={18} /> Boş bıraktıkların
+                <span className="pill pill-soft">{blank}</span>
+              </h3>
+              <p>
+                Bu kartlara cevap vermedin. Şimdi çözersen cevapların bu turun
+                sonucuna sayılır.
+              </p>
+              <button className={btnClass('blank')} onClick={onSolveBlanks}>
+                <Play size={16} /> Boşları çöz ({blank})
+              </button>
+            </section>
+          )}
+          {wrong > 0 && (
+            <section className="step-card step-err">
+              <h3>
+                <Cross size={18} /> Yanlış işaretlediklerin
+                <span className="pill pill-err">{wrong}</span>
+              </h3>
+              <p>
+                Bu kelimeler ayrı bir tekrar turunda sorulur. Bu turun sonucu
+                değişmez.
+              </p>
+              <button className={btnClass('wrong')} onClick={onReviewWrong}>
+                <Cross size={16} /> Yanlışları tekrar et ({wrong})
+              </button>
+            </section>
+          )}
+        </div>
+      )}
+
+      <RoundList deck={deck} answers={answers} />
     </div>
   )
 }

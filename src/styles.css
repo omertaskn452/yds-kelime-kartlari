@@ -676,30 +676,6 @@ kbd {
 .stat-skip .stat-num { color: var(--text-dim); }
 .result-stats.four { grid-template-columns: repeat(4, 1fr); }
 
-/* question after a pass with blank cards */
-.bp-icon {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  color: var(--text-dim);
-  background: var(--surface-3);
-  border-radius: 50%;
-}
-.bp-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 800;
-  text-align: center;
-}
-.blank-prompt .result-msg { margin-top: -10px; }
-.bp-note {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-faint);
-  text-align: center;
-}
-
 .result-actions {
   display: flex;
   flex-wrap: wrap;
@@ -733,36 +709,87 @@ kbd {
 .btn-primary:hover { filter: brightness(1.07); }
 .btn-ghost { background: transparent; }
 
-.wrong-list {
+/* "Boşları çöz" and "Yanlışları tekrar et" sections */
+.next-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   padding: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
 }
-.wrong-list h3 {
+.step-card h3 {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 15px;
 }
-.wrong-list ul {
+.step-skip h3 svg { color: var(--text-dim); }
+.step-err h3 svg { color: var(--err); }
+.step-card p {
+  flex: 1;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.step-card .btn { width: 100%; }
+
+/* all words of the round */
+.round-list {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.rl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.rl-head h3 { margin: 0; font-size: 15px; }
+.round-list ul {
   display: flex;
   flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.wrong-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+.rl-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 2px 12px;
   padding: 11px 4px;
   border-top: 1px solid var(--border);
   font-size: 15px;
 }
-.wrong-list li:first-child { border-top: 0; }
-.wl-en { font-weight: 600; }
+.rl-row:first-child { border-top: 0; }
+.rl-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.is-ok .rl-mark { color: var(--ok); background: var(--ok-soft); }
+.is-err .rl-mark { color: var(--err); background: var(--err-soft); }
+.is-skip .rl-mark { color: var(--text-dim); background: var(--surface-3); }
+.rl-row .wl-tr,
+.rl-open { justify-self: end; text-align: right; }
+.link-btn.rl-open { padding: 2px 0; font-size: 13.5px; color: var(--accent); }
+.link-btn.rl-open:hover { color: #c6caff; }
+.wl-en { font-weight: 600; overflow-wrap: break-word; }
 .wl-tr { color: var(--text-dim); text-align: right; }
 
 /* ======================= MANAGE / FORMS ======================= */
@@ -1013,8 +1040,13 @@ a { color: var(--accent); }
   .segmented button { padding: 8px 10px; }
   .face { padding: 52px 18px; border-radius: 22px; }
   .result-actions .btn { flex: 1 1 100%; }
-  .wrong-list li { flex-direction: column; gap: 2px; }
   .wl-tr { text-align: left; }
+  .rl-row { grid-template-columns: 24px minmax(0, 1fr); align-items: start; }
+  .rl-mark { grid-row: span 2; }
+  .rl-row .wl-tr,
+  .rl-open { justify-self: start; text-align: left; }
+  .rl-head .segmented { width: 100%; }
+  .rl-head .segmented button { flex: 1; min-width: 0; padding: 8px 4px; }
   .home-tools { top: 14px; right: 14px; }
   .panel { padding: 16px 14px; }
   .panel-head .segmented { width: 100%; }
