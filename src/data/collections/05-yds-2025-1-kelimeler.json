@@ -44,7 +44,7 @@
     { "en": "refrain from", "tr": "kaçınmak, çekinmek, uzak durmak" },
     { "en": "cognitive", "tr": "bilişsel, zihinsel" },
     { "en": "disrupt", "tr": "bozmak, aksatmak, kesintiye uğratmak" },
-    { "en": "confer", "tr": "sağlamak, vermek, bahşetmek" },
+    { "en": "confer", "tr": ["(bir şeyi birine) vermek, bahşetmek, sağlamak", "(biriyle) görüşmek, danışmak, istişare etmek"] },
     { "en": "maladaptive", "tr": "uyumsuz, uyum bozucu" },
     { "en": "heightened", "tr": "artmış, yükselmiş, güçlenmiş" },
     { "en": "pervasive", "tr": "yaygın, her tarafa yayılan, her yere sinmiş" },
