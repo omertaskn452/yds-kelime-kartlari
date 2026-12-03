@@ -43,14 +43,11 @@
     { "en": "elucidate", "tr": "açıklığa kavuşturmak, aydınlatmak, açıklamak" },
     { "en": "refrain from", "tr": "kaçınmak, çekinmek, uzak durmak" },
     { "en": "cognitive", "tr": "bilişsel, zihinsel" },
-    { "en": "dysfunctional", "tr": "işlevsiz, düzgün çalışmayan, bozuk" },
     { "en": "disrupt", "tr": "bozmak, aksatmak, kesintiye uğratmak" },
     { "en": "confer", "tr": "sağlamak, vermek, bahşetmek" },
     { "en": "maladaptive", "tr": "uyumsuz, uyum bozucu" },
     { "en": "heightened", "tr": "artmış, yükselmiş, güçlenmiş" },
-    { "en": "plague", "tr": ["musallat olmak, rahatsız etmek", "veba, bela"] },
     { "en": "pervasive", "tr": "yaygın, her tarafa yayılan, her yere sinmiş" },
-    { "en": "marked", "tr": "belirgin, dikkat çekici, göze çarpan" },
     { "en": "apparent", "tr": "belli, açık, görünürdeki" },
     { "en": "benevolence", "tr": "iyilik, yardımseverlik, iyi niyet" },
     { "en": "devise", "tr": "tasarlamak, geliştirmek, bulmak" },
@@ -70,7 +67,6 @@
     { "en": "impaired", "tr": "bozulmuş, zarar görmüş, yetersiz" },
     { "en": "constitute", "tr": "oluşturmak, teşkil etmek, kurmak" },
     { "en": "discern", "tr": "fark etmek, seçmek, ayırt etmek" },
-    { "en": "pinpoint", "tr": "tam olarak belirlemek, tespit etmek, kesin olarak göstermek" },
     { "en": "unprecedented", "tr": "eşi görülmemiş, emsalsiz, benzeri olmayan" },
     { "en": "acute", "tr": "şiddetli, keskin, ciddi" },
     { "en": "displace", "tr": "yerinden etmek, yerini almak, yerinden çıkarmak" },
@@ -127,6 +123,7 @@
     { "en": "self-esteem", "tr": "özsaygı, benlik saygısı, kendine saygı" },
     { "en": "esteem", "tr": ["saygı, itibar", "takdir etmek"] },
     { "en": "ambiguous", "tr": "belirsiz, muğlak, çift anlamlı" },
-    { "en": "invoke", "tr": ["başvurmak, çağırmak", "çağrıştırmak", "yakarmak"] }
+    { "en": "invoke", "tr": ["başvurmak, çağırmak", "çağrıştırmak", "yakarmak"] },
+    { "en": "burgeon", "tr": ["hızla gelişmek, büyümek, çoğalmak", "filizlenmek, tomurcuklanmak"] }
   ]
 }
