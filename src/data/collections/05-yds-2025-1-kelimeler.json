@@ -1,6 +1,6 @@
 {
-  "name": "YDS 2025/1 — Kelimeler",
-  "description": "2025 YDS/1 sınavında geçen kelimeler",
+  "name": "YDS Sınav Kelimeleri",
+  "description": "Geçmiş YDS sınavlarından kelimeler (2025/1, 2024 Kasım)",
   "words": [
     { "en": "compulsion", "tr": "zorlama, dürtü, takıntı" },
     { "en": "fluctuation", "tr": "dalgalanma, değişkenlik" },
@@ -101,7 +101,7 @@
     { "en": "precaution", "tr": "önlem, tedbir, ihtiyat" },
     { "en": "benign", "tr": "zararsız, iyi huylu, iyi niyetli" },
     { "en": "hinder", "tr": "engellemek, köstek olmak, geciktirmek" },
-    { "en": "foster", "tr": "geliştirmek, desteklemek, beslemek" },
+    { "en": "foster", "tr": ["geliştirmek, desteklemek, beslemek", "koruyucu, üvey"] },
     { "en": "predominantly", "tr": "ağırlıklı olarak, çoğunlukla, başlıca" },
     { "en": "divergent", "tr": "ıraksak, farklı yönlere giden, ayrışan" },
     { "en": "inhibit", "tr": "engellemek, kısıtlamak, bastırmak" },
