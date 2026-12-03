@@ -37,10 +37,15 @@ telefonda ve bilgisayarda tarayıcıdan çalışır.
   gizlidir (hâlâ çözülebilirler); **Anlamı göster** ile açılır. Listenin
   üstünde **Hepsi / Yanlış / Boş / Doğru** filtresi vardır.
 - Bir kelimenin birden fazla anlamı olabilir; kartta numaralı liste olarak görünür.
+- 🔊 düğmesi İngilizce kelimeyi sesli okur (tarayıcının kendi sesi, Amerikan
+  İngilizcesi; ücretsiz, anahtar gerekmez). Düğme kartın İngilizce yüzündedir
+  ve kartı çevirmez. **TR → EN** yönünde cevabı vermemek için kart çevrilmeden
+  görünmez. Sonuç sayfasındaki listede her kelimenin yanında da vardır.
+  Ses kalitesi cihaza ve tarayıcıya göre değişir.
 - Uygulamanın içinden koleksiyon oluşturulur, kelime eklenir, düzenlenir ve silinir.
 - Seçilen yön ve kart sayısı tarayıcıda hatırlanır.
 
-Klavye: `Boşluk` çevir · `←` yanlış · `↓` veya `B` boş · `→` doğru · `Z` geri al.
+Klavye: `Boşluk` çevir · `←` yanlış · `↓` veya `B` boş · `→` doğru · `S` dinle · `Z` geri al.
 
 ## Kelime formatı
 

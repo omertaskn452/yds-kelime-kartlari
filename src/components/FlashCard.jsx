@@ -1,3 +1,5 @@
+import SpeakButton from './SpeakButton.jsx'
+
 function sizeClass(lines) {
   const total = lines.join('; ').length
   if (lines.length > 1) return lines.length >= 3 || total > 50 ? 'xlong' : 'long'
@@ -20,9 +22,15 @@ function FaceText({ lines }) {
 // `front` and `back` are lists of lines. The parent gives a new `key` for
 // every card, so a new card always starts on its front side without a
 // reverse flip animation.
-export default function FlashCard({ front, back, frontLabel, backLabel, flipped, onFlip }) {
+// `speakText`: the English word for the speaker button, or null for no
+// button. The button is only on the side that is visible now.
+export default function FlashCard({ front, back, frontLabel, backLabel, flipped, onFlip, speakText }) {
   const frontText = front.join('; ')
   const backText = back.join('; ')
+  const speaker = side =>
+    speakText && flipped === (side === 'back') ? (
+      <SpeakButton text={speakText} className="face-speak" size={20} />
+    ) : null
 
   return (
     <div className="card-stage">
@@ -35,6 +43,7 @@ export default function FlashCard({ front, back, frontLabel, backLabel, flipped,
       >
         <div className="face face-front">
           <span className="face-label">{frontLabel}</span>
+          {speaker('front')}
           <FaceText lines={front} />
           <span className="face-hint">
             <span className="only-touch">Çevirmek için dokun</span>
@@ -43,6 +52,7 @@ export default function FlashCard({ front, back, frontLabel, backLabel, flipped,
         </div>
         <div className="face face-back">
           <span className="face-label">{backLabel}</span>
+          {speaker('back')}
           <FaceText lines={back} />
           <span className="face-hint face-hint-small">{frontText}</span>
         </div>

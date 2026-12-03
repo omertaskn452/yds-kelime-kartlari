@@ -43,6 +43,14 @@ export const Blank = p => (
   <Svg {...p}><circle cx="12" cy="12" r="8" strokeDasharray="3.2 3.08" /></Svg>
 )
 
+export const Speaker = p => (
+  <Svg {...p}>
+    <path d="M11 5 6 9H3v6h3l5 4Z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+    <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+  </Svg>
+)
+
 export const Undo = p => (
   <Svg {...p}><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-4" /></Svg>
 )

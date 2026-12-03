@@ -449,6 +449,39 @@ button:disabled { cursor: not-allowed; }
   border: 1px solid var(--border);
   border-radius: 999px;
 }
+/* speaker button: reads the English word aloud */
+.speak-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.speak-btn.is-speaking {
+  color: #c6caff;
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+.face-speak {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+}
+.rl-en {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rl-speak { width: 30px; height: 30px; }
+
 .face-back .face-label {
   color: #c6caff;
   background: var(--accent-soft);

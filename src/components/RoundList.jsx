@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import Segmented from './Segmented.jsx'
+import SpeakButton from './SpeakButton.jsx'
 import { ArrowLeft, ArrowRight, Blank, Check, Cross } from './Icons.jsx'
 import { meaningsText } from '../lib/words.js'
 
@@ -76,7 +77,10 @@ export default function RoundList({ deck, answers }) {
               <span className="rl-mark" role="img" aria-label={label} title={label}>
                 <Icon size={16} />
               </span>
-              <span className="wl-en">{word.en}</span>
+              <span className="wl-en rl-en">
+                {word.en}
+                <SpeakButton text={word.en} className="rl-speak" size={15} />
+              </span>
               {hidden ? (
                 <button className="link-btn rl-open" onClick={() => open(word.id)}>
                   Anlamı göster

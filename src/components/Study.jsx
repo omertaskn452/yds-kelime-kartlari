@@ -5,6 +5,7 @@ import Result from './Result.jsx'
 import { buildDeck, shuffle } from '../lib/deck.js'
 import { getWordProgress, loadProgress, recordAnswer, setWordProgress } from '../lib/progress.js'
 import { load, save } from '../lib/storage.js'
+import { speak } from '../lib/speech.js'
 import { ArrowLeft, Blank, Check, Cross, Restart, Undo } from './Icons.jsx'
 
 const COUNT_OPTIONS = [
@@ -177,7 +178,8 @@ export default function Study({ collection, onExit, onFinish }) {
     }
   }, [phase, review, round, run.pass, tally.ok, deck.length, onFinish])
 
-  // Keyboard: Space/Enter/↑ flip, ← wrong, ↓/B blank, → right, Backspace/Z undo.
+  // Keyboard: Space/Enter/↑ flip, ← wrong, ↓/B blank, → right, S listen,
+  // Backspace/Z undo.
   useEffect(() => {
     function onKey(e) {
       if (phase !== 'cards' || e.ctrlKey || e.metaKey || e.altKey) return
@@ -200,6 +202,9 @@ export default function Study({ collection, onExit, onFinish }) {
       } else if (e.key === 'ArrowDown' || e.key === 'b' || e.key === 'B') {
         e.preventDefault()
         answer('skip')
+      } else if (e.key === 's' || e.key === 'S') {
+        e.preventDefault()
+        if (speakText) speak(speakText)
       } else if (e.key === 'Backspace' || e.key === 'z' || e.key === 'Z') {
         e.preventDefault()
         undo()
@@ -212,6 +217,9 @@ export default function Study({ collection, onExit, onFinish }) {
   const [fromKey, toKey] = direction === 'en-tr' ? ['en', 'tr'] : ['tr', 'en']
   const card = phase === 'cards' ? deck[order[pos]] : null
   const sides = card ? { en: [card.en], tr: card.tr } : null
+  // The English word can be heard when it does not give the answer away:
+  // always in EN → TR, and in TR → EN only after the card is flipped.
+  const speakText = card && (direction === 'en-tr' || flipped) ? card.en : null
 
   let kicker = 'Koleksiyon'
   if (review) kicker = 'Yanlışları tekrar'
@@ -301,6 +309,7 @@ export default function Study({ collection, onExit, onFinish }) {
             backLabel={LABELS[toKey]}
             flipped={flipped}
             onFlip={flip}
+            speakText={speakText}
           />
 
           <div className="answer-row">
@@ -335,7 +344,7 @@ export default function Study({ collection, onExit, onFinish }) {
               <Undo size={16} /> Geri al
             </button>
             <span className="kbd-hint">
-              <kbd>Boşluk</kbd> çevir · <kbd>←</kbd> yanlış · <kbd>↓</kbd> boş · <kbd>→</kbd> doğru
+              <kbd>Boşluk</kbd> çevir · <kbd>←</kbd> yanlış · <kbd>↓</kbd> boş · <kbd>→</kbd> doğru · <kbd>S</kbd> dinle
             </span>
           </div>
         </>
