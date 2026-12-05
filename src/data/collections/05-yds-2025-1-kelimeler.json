@@ -1,6 +1,6 @@
 {
   "name": "YDS Sınav Kelimeleri",
-  "description": "Geçmiş YDS sınavlarından kelimeler (2025/1, 2024 Kasım)",
+  "description": "Geçmiş YDS sınavlarından kelimeler (2025/1, 2024 Kasım, Sınav 3)",
   "words": [
     { "en": "compulsion", "tr": "zorlama, dürtü, takıntı" },
     { "en": "fluctuation", "tr": "dalgalanma, değişkenlik" },
@@ -124,6 +124,24 @@
     { "en": "esteem", "tr": ["saygı, itibar", "takdir etmek"] },
     { "en": "ambiguous", "tr": "belirsiz, muğlak, çift anlamlı" },
     { "en": "invoke", "tr": ["başvurmak, çağırmak", "çağrıştırmak", "yakarmak"] },
-    { "en": "burgeon", "tr": ["hızla gelişmek, büyümek, çoğalmak", "filizlenmek, tomurcuklanmak"] }
+    { "en": "burgeon", "tr": ["hızla gelişmek, büyümek, çoğalmak", "filizlenmek, tomurcuklanmak"] },
+    { "en": "entitle", "tr": ["hak vermek, hak tanımak", "isimlendirmek, adlandırmak"] },
+    { "en": "be entitled to", "tr": "-e hakkı olmak, -e hak sahibi olmak" },
+    { "en": "likely", "tr": ["muhtemel, olası", "muhtemelen"] },
+    { "en": "incorporation", "tr": ["dahil etme, birleştirme", "şirket kurma, anonim şirket"] },
+    { "en": "comprise", "tr": ["içermek, kapsamak", "oluşmak, oluşturmak"] },
+    { "en": "contemporary", "tr": ["çağdaş, modern, güncel", "aynı dönemde yaşayan kimse, yaşıt"] },
+    { "en": "revolve around", "tr": "etrafında dönmek, ile ilgili olmak" },
+    { "en": "conduct", "tr": ["yürütmek, gerçekleştirmek", "yönetmek, idare etmek", "elektriği iletmek", "davranış, tutum"] },
+    { "en": "hurdle", "tr": ["engel, güçlük, sorun", "engel üzerinden atlamak"] },
+    { "en": "overcome", "tr": "üstesinden gelmek, aşmak, alt etmek" },
+    { "en": "be overcome by", "tr": "-e kapılmak, kötü etkilenmek" },
+    { "en": "culprit", "tr": "suçlu, fail" },
+    { "en": "inconsistent", "tr": "tutarsız, istikrarsız" },
+    { "en": "acknowledge", "tr": ["kabul etmek, kabullenmek", "tanımak, itiraf etmek"] },
+    { "en": "indigenous", "tr": "yerli, bir yere özgü, doğal olarak yetişen" },
+    { "en": "deterioration", "tr": "bozulma, kötüleşme, gerileme" },
+    { "en": "implication", "tr": ["ima, çıkarım", "sonuç, etki"] },
+    { "en": "excel", "tr": "üstün olmak, sivrilmek" }
   ]
 }
