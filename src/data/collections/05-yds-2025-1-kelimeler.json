@@ -83,7 +83,7 @@
     { "en": "evoke", "tr": "canlandırmak, çağrıştırmak, uyandırmak" },
     { "en": "precursor", "tr": "öncül, öncü, habercisi" },
     { "en": "abundance", "tr": "bolluk, çokluk, bereket" },
-    { "en": "dwindle", "tr": "azalmak, küçülmek, erimek" },
+    { "en": "dwindle", "tr": ["azalmak, ufalmak, küçülmek", "azalma, küçülme, düşüş"] },
     { "en": "preoccupation", "tr": "takıntı, tasa, meşguliyet" },
     { "en": "erroneously", "tr": "yanlışlıkla, hatalı olarak, yanlış biçimde" },
     { "en": "overriding", "tr": "en önemli, baskın, her şeyden üstün" },
