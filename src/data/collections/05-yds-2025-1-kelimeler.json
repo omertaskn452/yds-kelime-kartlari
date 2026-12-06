@@ -140,6 +140,11 @@
     { "en": "indigenous", "tr": "yerli, bir yere özgü, doğal olarak yetişen" },
     { "en": "deterioration", "tr": "bozulma, kötüleşme, gerileme" },
     { "en": "implication", "tr": ["ima, çıkarım", "sonuç, etki"] },
-    { "en": "excel", "tr": "üstün olmak, sivrilmek" }
+    { "en": "excel", "tr": "üstün olmak, sivrilmek" },
+    { "en": "attest", "tr": ["doğrulamak, kanıtlamak", "tanıklık etmek, onaylamak"] },
+    { "en": "particularly", "tr": "özellikle, başta olmak üzere" },
+    { "en": "assert", "tr": ["iddia etmek, ileri sürmek", "hakkını savunmak"] },
+    { "en": "discourse", "tr": ["söylem", "tartışma, konuşma"] },
+    { "en": "dissolution", "tr": ["fesih, dağılma", "yok olma"] }
   ]
 }
