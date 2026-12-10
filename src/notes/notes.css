@@ -153,7 +153,7 @@
 /* next to a word: small, light red and a little above the line */
 .n-spark.mark {
   position: relative;
-  top: -0.35em;
+  top: -0.22em;
   width: 13px;
   height: 13px;
   margin: 0 0 0 3px;

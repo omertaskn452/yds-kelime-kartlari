@@ -155,7 +155,7 @@ export default function Tenseler() {
           items={[
             'yesterday', 'ago', 'last night', 'in 1971',
             'Between 1960–2000', 'From 1300–1500', 'During WW II', 'In the past',
-            'Previously / formerly', 'Initially', <>Once <Mark /></>, <>Until recently <Mark /></>,
+            'Previously / formerly', 'Initially', <>Once<Mark /></>, <>Until recently<Mark /></>,
           ]}
         />
       </Tense>
@@ -192,7 +192,7 @@ export default function Tenseler() {
           items={[
             'Before', 'After', 'When',
             'Already / yet', 'Once', 'For',
-            <>By + past tarih <Mark /></>, <>By the time <Mark /></>,
+            <>By + past tarih<Mark /></>, <>By the time<Mark /></>,
           ]}
         />
         <Examples
