@@ -58,12 +58,11 @@ export function PageTitle({ children }) {
 }
 
 // A topic heading, purple and underlined, like "Zıtlık Bağlaçları".
-// boxed: a blue line on the left of the topic.
-export function Section({ id, title, boxed = false, children }) {
+export function Section({ id, title, children }) {
   return (
     <section id={id} className="n-section">
       <h3 className="n-title">{title}</h3>
-      <div className={boxed ? 'n-boxed' : undefined}>{children}</div>
+      {children}
     </section>
   )
 }

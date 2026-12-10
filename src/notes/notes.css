@@ -102,11 +102,6 @@
   border-bottom: 3px solid var(--pen-purple);
   border-radius: 0 0 40% 3px / 0 0 7px 2px;
 }
-.n-boxed {
-  padding: 2px 0 2px 14px;
-  border-left: 2.5px solid var(--pen-blue);
-  border-radius: 16px 0 0 16px;
-}
 .n-tense {
   display: flex;
   flex-wrap: wrap;
@@ -294,13 +289,6 @@
 .n-zu-rules p { margin: 2px 0; }
 .n-zu-hint { margin-top: 4px; font-size: 0.85em; }
 
-.n-pattern-box {
-  margin-top: 26px;
-  padding-left: 14px;
-  border-left: 2.5px solid var(--pen-blue);
-  border-radius: 16px 0 0 16px;
-}
-.n-pattern-box .n-section { margin-top: 10px; }
 .n-pattern { display: flex; flex-direction: column; gap: 4px; color: var(--ink); }
 .n-pat-row {
   display: grid;

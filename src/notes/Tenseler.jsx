@@ -249,27 +249,25 @@ export default function Tenseler() {
         />
       </Tense>
 
-      <div className="n-pattern-box">
-        <section id="by-the-time" className="n-section">
-          <SubTitle both>By the time kullanım durumları</SubTitle>
-          <Pattern
-            rows={[
-              ['By the time + V0', 'will have V3'],
-              ['By the time + V2', 'V2'],
-              ['By the time + V2', 'Had V3'],
-            ]}
-          />
-        </section>
-        <section id="since" className="n-section">
-          <SubTitle both>Since kullanım durumları</SubTitle>
-          <Pattern
-            rows={[
-              ['Since + V2', <>Have V3 / <span className="n-circle">Had V3</span> <small className="c-pink">nadir</small></>],
-              ['Since + tarih', 'Had V3'],
-            ]}
-          />
-        </section>
-      </div>
+      <section id="by-the-time" className="n-section">
+        <SubTitle both>By the time kullanım durumları</SubTitle>
+        <Pattern
+          rows={[
+            ['By the time + V0', 'will have V3'],
+            ['By the time + V2', 'V2'],
+            ['By the time + V2', 'Had V3'],
+          ]}
+        />
+      </section>
+      <section id="since" className="n-section">
+        <SubTitle both>Since kullanım durumları</SubTitle>
+        <Pattern
+          rows={[
+            ['Since + V2', <>Have V3 / <span className="n-circle">Had V3</span> <small className="c-pink">nadir</small></>],
+            ['Since + tarih', 'Had V3'],
+          ]}
+        />
+      </section>
 
       <p className="n-end" aria-hidden="true">
         <Bolt color="pink" small />

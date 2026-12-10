@@ -122,7 +122,7 @@ export default function Baglaclar() {
         <Note>Aynı mantık aynı yapı.</Note>
       </Section>
 
-      <Section id="sonuc" title="Sonuç Bağlaçları" boxed>
+      <Section id="sonuc" title="Sonuç Bağlaçları">
         <Group items={['So']} meanings={['Bu yüzden, bu nedenle']} />
         <Group
           items={['Therefore', 'hence', 'for this reason', 'that is why', 'this is why']}
