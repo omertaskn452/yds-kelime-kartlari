@@ -1,4 +1,5 @@
-import { ArrowRight, Cards, Gear, Pencil, Plus, Refresh } from './Icons.jsx'
+import { ArrowRight, Cards, Gear, Notebook, Pencil, Plus, Refresh } from './Icons.jsx'
+import { NOTES } from '../notes/index.js'
 
 function SyncStatus({ sync, onRefresh, onSettings }) {
   if (sync.state === 'loading') return <span className="sync">GitHub'dan yükleniyor…</span>
@@ -28,7 +29,7 @@ function SyncStatus({ sync, onRefresh, onSettings }) {
   )
 }
 
-export default function Home({ collections, lastResults, sync, onRefresh, onStudy, onManage, onNew, onSettings }) {
+export default function Home({ collections, lastResults, sync, onRefresh, onStudy, onManage, onNew, onSettings, onNote }) {
   const totalWords = collections.reduce((sum, c) => sum + c.words.length, 0)
 
   return (
@@ -89,6 +90,23 @@ export default function Home({ collections, lastResults, sync, onRefresh, onStud
           <span className="new-title">Yeni koleksiyon</span>
         </button>
       </div>
+
+      <section className="home-notes" aria-labelledby="home-notes-title">
+        <h2 id="home-notes-title" className="home-notes-title">
+          <Notebook size={20} /> Notlarım
+        </h2>
+        <div className="home-notes-grid">
+          {NOTES.map(n => (
+            <button key={n.id} className="note-card" onClick={() => onNote(n.id)}>
+              <span className="note-card-title">{n.title}</span>
+              <span className="note-card-desc">{n.desc}</span>
+              <span className="cc-go">
+                Aç <ArrowRight size={16} />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       <footer className="home-foot">
         <span>{collections.length} koleksiyon · {totalWords} kelime</span>

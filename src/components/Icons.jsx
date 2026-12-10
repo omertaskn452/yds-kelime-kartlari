@@ -22,6 +22,19 @@ export const ArrowLeft = p => (
   <Svg {...p}><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></Svg>
 )
 
+export const ArrowUp = p => (
+  <Svg {...p}><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></Svg>
+)
+
+export const Notebook = p => (
+  <Svg {...p}>
+    <rect x="5" y="3" width="14" height="18" rx="2.5" />
+    <path d="M9 8h6" />
+    <path d="M9 12h6" />
+    <path d="M9 16h3" />
+  </Svg>
+)
+
 export const ArrowRight = p => (
   <Svg {...p}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></Svg>
 )

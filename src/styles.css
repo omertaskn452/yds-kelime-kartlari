@@ -265,6 +265,51 @@ button:disabled { cursor: not-allowed; }
   z-index: 3;
 }
 
+/* "Notlarım" on the home screen */
+.home-notes { margin-top: 40px; }
+.home-notes-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  font-family: 'Kalam', cursive;
+  font-size: 26px;
+  font-weight: 700;
+  color: #c792ff;
+}
+.home-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  text-align: left;
+  color: var(--text);
+  font: inherit;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform 0.18s, border-color 0.18s;
+}
+.note-card:hover { transform: translateY(-2px); border-color: rgba(199, 146, 255, 0.45); }
+.note-card-title {
+  align-self: flex-start;
+  font-family: 'Kalam', cursive;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #c792ff;
+  border-bottom: 2.5px solid currentColor;
+}
+.note-card:nth-child(2) .note-card-title { color: #ff6b7a; }
+.note-card-desc { font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+.note-card .cc-go { padding-top: 4px; }
+.note-card:hover .cc-go svg { transform: translateX(4px); }
+
 .home-foot {
   display: flex;
   flex-wrap: wrap;

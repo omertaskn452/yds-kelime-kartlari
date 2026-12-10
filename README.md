@@ -45,6 +45,18 @@ telefonda ve bilgisayarda tarayıcıdan çalışır.
 - Uygulamanın içinden koleksiyon oluşturulur, kelime eklenir, düzenlenir ve silinir.
 - Seçilen yön ve kart sayısı tarayıcıda hatırlanır.
 
+## Notlarım
+
+Ana ekranın altındaki **Notlarım** bölümünde el yazısı ders notlarının dijital
+hâli var: **Bağlaçlar** ve **Tenseler**. Sayfalar kâğıttaki görünümü taklit
+eder: renkli başlıklar, kelime grubunu anlamına bağlayan süslü parantezler,
+⚡ dikkat notları, mavi dalgalı ayırıcılar ve zaman çizgisi çizimleri.
+Sayfanın üstündeki düğmeler ilgili konuya götürür.
+
+- İçerik: `src/notes/Baglaclar.jsx`, `src/notes/Tenseler.jsx`
+- Yapı taşları (parantezli grup, not, örnek, çizgi …): `src/notes/kit.jsx`
+- Sayfa listesi ve konu düğmeleri: `src/notes/index.js`
+
 Klavye: `Boşluk` çevir · `←` yanlış · `↓` veya `B` boş · `→` doğru · `S` dinle · `Z` geri al.
 
 ## Kelime formatı

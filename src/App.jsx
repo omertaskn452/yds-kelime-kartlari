@@ -7,7 +7,9 @@ import Study from './components/Study.jsx'
 import Manage from './components/Manage.jsx'
 import NewCollection from './components/NewCollection.jsx'
 import Settings from './components/Settings.jsx'
+import Notes from './components/Notes.jsx'
 import Toast from './components/Toast.jsx'
+import { findNote } from './notes/index.js'
 
 const HOME = { name: 'home' }
 
@@ -95,9 +97,12 @@ export default function App() {
   }
 
   const active = view.id ? collections.find(c => c.id === view.id) : null
+  const note = view.name === 'notes' ? findNote(view.id) : null
   let screen
 
-  if (view.name === 'study' && active && active.words.length > 0) {
+  if (note) {
+    screen = <Notes key={note.id} note={note} onBack={back} />
+  } else if (view.name === 'study' && active && active.words.length > 0) {
     screen = (
       <Study
         key={active.id}
@@ -150,6 +155,7 @@ export default function App() {
         onManage={id => go({ name: 'manage', id })}
         onNew={() => go({ name: 'new' })}
         onSettings={() => go({ name: 'settings' })}
+        onNote={id => go({ name: 'notes', id })}
       />
     )
   }
