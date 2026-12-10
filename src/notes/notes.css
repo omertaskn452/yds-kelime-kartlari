@@ -145,15 +145,18 @@
 .n-dot.green  { background: var(--pen-green); }
 .n-dot.orange { background: var(--pen-orange); }
 .n-dot.blue   { background: var(--pen-blue); }
-.n-spark { flex: none; width: 19px; height: 19px; margin-top: 4px; }
-.n-spark.small { width: 15px; height: 15px; margin: 0; }
-/* next to a word: smaller, light red and a little above the line */
+/* The handwriting font draws its letters high in the line, so the icons
+   are lifted a little to sit in the middle of the letters. */
+.n-spark { flex: none; width: 19px; height: 19px; margin-top: 2px; }
+.n-sub .n-spark { margin-top: -4px; }
+.n-spark.small { width: 15px; height: 15px; margin: -3px 0 0; }
+/* next to a word: small, light red and a little above the line */
 .n-spark.mark {
   position: relative;
-  top: -0.6em;
-  width: 10px;
-  height: 10px;
-  margin: 0 0 0 2px;
+  top: -0.35em;
+  width: 13px;
+  height: 13px;
+  margin: 0 0 0 3px;
   vertical-align: baseline;
 }
 .n-arrow { flex: none; font-weight: 700; }
