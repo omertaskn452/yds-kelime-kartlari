@@ -3,7 +3,6 @@
 // (Past Perfect, Future Simple, Future Perfect, By the time, Since).
 import {
   Arrow,
-  Bolt,
   Brace,
   DotLines,
   Dots,
@@ -13,6 +12,7 @@ import {
   Note,
   PageTitle,
   Pattern,
+  Spark,
   SubTitle,
   Tense,
   U,
@@ -222,12 +222,12 @@ export default function Tenseler() {
         />
         <Dots items={['Tomorrow', 'Next ...', 'Soon / later', 'in the future', 'One day', 'In 2 weeks']} />
         <Group
-          marker="bolt"
+          marker="spark"
           items={[<U c="blue">Before long</U>]}
           meanings={['Çok geçmeden / kısa süre içerisinde anlamlarını taşır ve gelecek için kullanılır.']}
         />
         <Group
-          marker="bolt"
+          marker="spark"
           items={[<U c="blue">Long before</U>]}
           meanings={['Çok önceden anlamı taşır. Geçmiş için kullanılır.']}
         />
@@ -270,7 +270,7 @@ export default function Tenseler() {
       </section>
 
       <p className="n-end" aria-hidden="true">
-        <Bolt color="pink" small />
+        <Spark color="pink" size="small" />
       </p>
     </>
   )

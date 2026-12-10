@@ -1,6 +1,6 @@
 // Building blocks for the "Notlarım" pages. They copy the look of the
 // handwritten notes: colored pens, braces that group a list with its
-// meaning, a lightning mark for "dikkat" notes and wavy blue dividers.
+// meaning, a sparkle mark for "dikkat" notes and wavy blue dividers.
 
 // A right curly brace that stretches to the height of its row. The SVG
 // sits inside a box with absolute position, so it never makes the row taller.
@@ -21,20 +21,17 @@ export function Brace({ color = 'pink' }) {
   )
 }
 
-// The lightning mark the notes use for "dikkat".
-export function Bolt({ color = 'pink', small = false }) {
+// The four-pointed sparkle the notes use for "dikkat" (a star on paper).
+// size: normal, small (next to a word) or mark (small, raised, light red).
+export function Spark({ color = 'pink', size = 'normal' }) {
   return (
-    <svg
-      className={`n-bolt c-${color}${small ? ' small' : ''}`}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
+    <svg className={`n-spark ${size} c-${color}`} viewBox="0 0 24 24" aria-hidden="true">
       <path
-        d="M13.5 2 4.5 13.5h6.2L9.5 22l9.5-12.2h-6.4L13.5 2Z"
+        d="M12 2c.9 5.3 4.7 9.1 10 10-5.3.9-9.1 4.7-10 10-.9-5.3-4.7-9.1-10-10 5.3-.9 9.1-4.7 10-10Z"
         fill="currentColor"
-        fillOpacity="0.18"
+        fillOpacity="0.2"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.7"
         strokeLinejoin="round"
       />
     </svg>
@@ -85,15 +82,15 @@ export function Tense({ id, title, formula, children }) {
 export function SubTitle({ id, both = false, children }) {
   return (
     <h4 id={id} className="n-sub">
-      <Bolt color="pink" />
+      <Spark color="pink" />
       {children}
-      {both && <Bolt color="pink" />}
+      {both && <Spark color="pink" />}
     </h4>
   )
 }
 
 // A list of English words, a brace, then the Turkish meanings.
-// marker: what stands before each word: dash, arrow, dot or bolt.
+// marker: what stands before each word: dash, arrow, dot or spark.
 // aside: a small extra note under the meanings.
 export function Group({ items, meanings, marker = 'dash', brace = 'pink', aside = null, small = false }) {
   return (
@@ -101,7 +98,7 @@ export function Group({ items, meanings, marker = 'dash', brace = 'pink', aside 
       <ul className={`n-items m-${marker}`}>
         {items.map((item, i) => (
           <li key={i}>
-            {marker === 'bolt' && <Bolt color="orange" small />}
+            {marker === 'spark' && <Spark color="orange" size="small" />}
             {marker === 'dot' && <span className="n-dot green" aria-hidden="true" />}
             {marker === 'arrow' && <span className="n-arrow c-blue" aria-hidden="true">→</span>}
             <span>{item}</span>
@@ -123,17 +120,17 @@ export function Group({ items, meanings, marker = 'dash', brace = 'pink', aside 
 export function Aside({ color = 'orange', children }) {
   return (
     <span className={`n-aside c-${color}`}>
-      <Bolt color={color} small />
+      <Spark color={color} size="small" />
       {children}
     </span>
   )
 }
 
-// A "dikkat" note with the lightning mark.
+// A "dikkat" note with the sparkle mark.
 export function Note({ color = 'pink', children }) {
   return (
     <p className="n-note">
-      <Bolt color={color} />
+      <Spark color={color} />
       <span>{children}</span>
     </p>
   )
@@ -193,7 +190,7 @@ export function Dots({ items, color = 'green' }) {
       {items.map((s, i) => (
         <li key={i}>
           <span className={`n-dot ${color}`} aria-hidden="true" />
-          {s}
+          <span>{s}</span>
         </li>
       ))}
     </ul>
@@ -214,9 +211,10 @@ export function DotLines({ items, color = 'orange' }) {
   )
 }
 
-// The small mark the notes put next to important words.
+// The small mark the notes put next to important words: light red, a bit
+// smaller and a little above the line, like on paper.
 export function Mark() {
-  return <Bolt color="orange" small />
+  return <Spark color="red-light" size="mark" />
 }
 
 // The wavy blue line between parts of a topic.

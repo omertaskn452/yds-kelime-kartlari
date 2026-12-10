@@ -1,12 +1,13 @@
 /* ======================= NOTLARIM =======================
    The look of the handwritten notes on the dark theme: colored pens,
-   a handwriting font, braces, lightning marks and wavy blue lines. */
+   a handwriting font, braces, sparkle marks and wavy blue lines. */
 :root {
   --pen-purple: #c792ff;
   --pen-pink: #ff70b0;
   --pen-blue: #62b6ff;
   --pen-green: #4ade80;
   --pen-red: #ff6b7a;
+  --pen-red-light: #ffa3ad;
   --pen-orange: #ffa94d;
   --pen-navy: #9fadff;
   --ink: #eef1f6;        /* English words */
@@ -21,6 +22,7 @@
 .c-green  { color: var(--pen-green); }
 .c-red    { color: var(--pen-red); }
 .c-orange { color: var(--pen-orange); }
+.c-red-light { color: var(--pen-red-light); }
 
 /* page frame */
 .notes-page { display: flex; flex-direction: column; gap: 14px; }
@@ -143,8 +145,17 @@
 .n-dot.green  { background: var(--pen-green); }
 .n-dot.orange { background: var(--pen-orange); }
 .n-dot.blue   { background: var(--pen-blue); }
-.n-bolt { flex: none; width: 20px; height: 20px; margin-top: 3px; }
-.n-bolt.small { width: 15px; height: 15px; margin: 0; }
+.n-spark { flex: none; width: 19px; height: 19px; margin-top: 4px; }
+.n-spark.small { width: 15px; height: 15px; margin: 0; }
+/* next to a word: smaller, light red and a little above the line */
+.n-spark.mark {
+  position: relative;
+  top: -0.6em;
+  width: 10px;
+  height: 10px;
+  margin: 0 0 0 2px;
+  vertical-align: baseline;
+}
 .n-arrow { flex: none; font-weight: 700; }
 .n-star-note { flex: none; font-size: 21px; line-height: 1.3; color: var(--pen-green); }
 .n-u {

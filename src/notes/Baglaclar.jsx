@@ -1,7 +1,7 @@
 // Notes: Bağlaçlar (conjunctions). Copied from the handwritten pages in
 // the same order: page 1 (Either/Neither, Zıtlık, Neden, Sonuç) and
 // page 2 "Bağlaçlar Devam" (Koşul, Ek, Amaç).
-import { Aside, Bolt, Ex, Group, Note, PageTitle, Section, Star, U, Wave } from './kit.jsx'
+import { Aside, Ex, Group, Note, PageTitle, Section, Spark, Star, U, Wave } from './kit.jsx'
 
 export default function Baglaclar() {
   return (
@@ -33,7 +33,7 @@ export default function Baglaclar() {
             <Group
               small
               brace="blue"
-              marker="bolt"
+              marker="spark"
               items={['While', 'Whereas']}
               meanings={['yerine göre bu gruba dahil olabilirler']}
             />
@@ -196,7 +196,7 @@ export default function Baglaclar() {
       </Section>
 
       <p className="n-end" aria-hidden="true">
-        <Bolt color="pink" small />
+        <Spark color="pink" size="small" />
       </p>
     </>
   )
