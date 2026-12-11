@@ -48,12 +48,12 @@ telefonda ve bilgisayarda tarayıcıdan çalışır.
 ## Notlarım
 
 Ana ekranın altındaki **Notlarım** bölümünde el yazısı ders notlarının dijital
-hâli var: **Bağlaçlar** ve **Tenseler**. Sayfalar kâğıttaki görünümü taklit
+hâli var: **Bağlaçlar**, **Tenseler** ve **Modallar**. Sayfalar kâğıttaki görünümü taklit
 eder: renkli başlıklar, kelime grubunu anlamına bağlayan süslü parantezler,
 ⚡ dikkat notları, mavi dalgalı ayırıcılar ve zaman çizgisi çizimleri.
 Sayfanın üstündeki düğmeler ilgili konuya götürür.
 
-- İçerik: `src/notes/Baglaclar.jsx`, `src/notes/Tenseler.jsx`
+- İçerik: `src/notes/Baglaclar.jsx`, `src/notes/Tenseler.jsx`, `src/notes/Modallar.jsx`
 - Yapı taşları (parantezli grup, not, örnek, çizgi …): `src/notes/kit.jsx`
 - Sayfa listesi ve konu düğmeleri: `src/notes/index.js`
 

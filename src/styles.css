@@ -306,6 +306,7 @@ button:disabled { cursor: not-allowed; }
   border-bottom: 2.5px solid currentColor;
 }
 .note-card:nth-child(2) .note-card-title { color: #ff6b7a; }
+.note-card:nth-child(3) .note-card-title { color: #ffa94d; }
 .note-card-desc { font-size: 14px; line-height: 1.5; color: var(--text-dim); }
 .note-card .cc-go { padding-top: 4px; }
 .note-card:hover .cc-go svg { transform: translateX(4px); }

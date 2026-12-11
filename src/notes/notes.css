@@ -90,6 +90,13 @@
   border-radius: 0 0 8px 2px;
 }
 .n-star { font-size: 0.8em; }
+/* a second big title further down a page, like "Perfect Modals" */
+.n-page-title.t-red {
+  margin-top: 36px;
+  color: var(--pen-red);
+  border-color: var(--pen-red);
+  scroll-margin-top: 14px;
+}
 
 .n-section { margin-top: 26px; scroll-margin-top: 14px; }
 .n-intro { margin-top: 14px; }
@@ -121,6 +128,11 @@
   border-bottom: 2.5px solid var(--pen-red);
 }
 .n-formula { font-size: 21px; color: var(--pen-purple); }
+.n-tense.t-purple .n-tense-name {
+  font-size: 23px;
+  color: var(--pen-purple);
+  border-color: var(--pen-purple);
+}
 .n-sub {
   display: flex;
   align-items: center;
@@ -145,6 +157,7 @@
 .n-dot.green  { background: var(--pen-green); }
 .n-dot.orange { background: var(--pen-orange); }
 .n-dot.blue   { background: var(--pen-blue); }
+.n-dot.purple { background: var(--pen-purple); }
 /* The handwriting font draws its letters high in the line, so the icons
    are lifted a little to sit in the middle of the letters. */
 .n-spark { flex: none; width: 19px; height: 19px; margin-top: 2px; }
@@ -168,9 +181,12 @@
   text-decoration-skip-ink: none;
 }
 .u-pink  { text-decoration-color: var(--pen-pink); }
+.n-nw { white-space: nowrap; }
 .u-green { text-decoration-color: var(--pen-green); }
 .u-red   { text-decoration-color: var(--pen-red); }
 .u-blue  { text-decoration-color: var(--pen-blue); }
+.u-orange { text-decoration-color: var(--pen-orange); }
+.u-purple { text-decoration-color: var(--pen-purple); }
 .n-circle {
   padding: 0 7px;
   border: 1.5px solid var(--pen-pink);
@@ -215,6 +231,7 @@
 /* lines and notes */
 .n-line { display: flex; align-items: baseline; gap: 8px; margin: 6px 0; }
 .n-indent { padding-left: 18px; }
+.n-ink { color: var(--ink); }
 .n-note { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; }
 .n-ex { margin: 8px 0; color: var(--ink); }
 .n-ex p { margin: 2px 0; }
@@ -226,6 +243,36 @@
   text-underline-offset: 3px;
 }
 .n-ex-tr { padding-left: 28px; color: var(--ink-tr); }
+.n-sent { margin: 8px 0 10px; }
+.n-sent p { display: flex; align-items: baseline; gap: 8px; margin: 1px 0; }
+.n-sent-en { color: var(--ink); }
+.n-sent-tr { color: var(--ink-tr); }
+.n-unders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 34px;
+  margin: 8px 0 12px;
+}
+.n-under { display: inline-flex; flex-direction: column; align-items: stretch; }
+.n-under-items {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+  color: var(--ink);
+}
+.n-under-items li { display: flex; align-items: center; gap: 8px; }
+.n-under-brace { display: block; width: 100%; height: 14px; margin-top: 2px; }
+.n-under-label {
+  max-width: 260px;
+  align-self: center;
+  font-size: 0.9em;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink-tr);
+}
 .n-examples {
   margin: 8px 0 8px 4px;
   padding: 0;

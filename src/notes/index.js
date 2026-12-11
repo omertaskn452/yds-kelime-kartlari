@@ -2,6 +2,7 @@
 // the top; `id` must match the id of a section on the page.
 import Baglaclar from './Baglaclar.jsx'
 import Tenseler from './Tenseler.jsx'
+import Modallar from './Modallar.jsx'
 
 export const NOTES = [
   {
@@ -33,6 +34,22 @@ export const NOTES = [
       { id: 'future-perfect', label: 'Future Perfect' },
       { id: 'by-the-time', label: 'By the time' },
       { id: 'since', label: 'Since' },
+    ],
+  },
+  {
+    id: 'modallar',
+    title: 'Modallar',
+    desc: 'Ability, possibility, obligation, advice, habits ve perfect modals',
+    Page: Modallar,
+    topics: [
+      { id: 'ability', label: 'Ability' },
+      { id: 'possibility', label: 'Possibility' },
+      { id: 'obligation', label: 'Obligation' },
+      { id: 'advice', label: 'Advice' },
+      { id: 'habits', label: 'Habits' },
+      { id: 'preferences', label: 'Preferences' },
+      { id: 'expectation', label: 'Expectation' },
+      { id: 'perfect-modals', label: 'Perfect Modals' },
     ],
   },
 ]

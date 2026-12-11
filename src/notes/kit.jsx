@@ -38,15 +38,17 @@ export function Spark({ color = 'pink', size = 'normal' }) {
   )
 }
 
-// Text with a colored pen underline.
-export function U({ c = 'pink', children }) {
-  return <span className={`n-u u-${c}`}>{children}</span>
+// Text with a colored pen underline. nowrap: keep it on one line, for short
+// suffixes like "-mış olabilir" that should not break after the dash.
+export function U({ c = 'pink', nowrap = false, children }) {
+  return <span className={`n-u u-${c}${nowrap ? ' n-nw' : ''}`}>{children}</span>
 }
 
 // The big title of a notes page, with a star on both sides.
-export function PageTitle({ children }) {
+// id and color are for a second big title further down a page.
+export function PageTitle({ id, color = 'navy', children }) {
   return (
-    <h2 className="n-page-title">
+    <h2 id={id} className={`n-page-title t-${color}`}>
       <span className="n-star" aria-hidden="true">✱</span>
       {children}
       <span className="n-star" aria-hidden="true">✱</span>
@@ -64,12 +66,13 @@ export function Section({ id, title, children }) {
   )
 }
 
-// A tense heading: red dot, red underlined name and the formula.
-export function Tense({ id, title, formula, children }) {
+// A tense heading: dot, underlined name and the formula. Red by default;
+// purple for the perfect modals.
+export function Tense({ id, title, formula, color = 'red', children }) {
   return (
     <section id={id} className="n-section">
-      <h3 className="n-tense">
-        <span className="n-dot red" aria-hidden="true" />
+      <h3 className={`n-tense t-${color}`}>
+        <span className={`n-dot ${color}`} aria-hidden="true" />
         <span className="n-tense-name">{title}</span>
         {formula && <span className="n-formula">{formula}</span>}
       </h3>
@@ -91,15 +94,16 @@ export function SubTitle({ id, both = false, children }) {
 
 // A list of English words, a brace, then the Turkish meanings.
 // marker: what stands before each word: dash, arrow, dot or spark.
+// dot: the color of the dot marker.
 // aside: a small extra note under the meanings.
-export function Group({ items, meanings, marker = 'dash', brace = 'pink', aside = null, small = false }) {
+export function Group({ items, meanings, marker = 'dash', dot = 'green', brace = 'pink', aside = null, small = false }) {
   return (
     <div className={`n-group${small ? ' small' : ''}`}>
       <ul className={`n-items m-${marker}`}>
         {items.map((item, i) => (
           <li key={i}>
             {marker === 'spark' && <Spark color="orange" size="small" />}
-            {marker === 'dot' && <span className="n-dot green" aria-hidden="true" />}
+            {marker === 'dot' && <span className={`n-dot ${dot}`} aria-hidden="true" />}
             {marker === 'arrow' && <span className="n-arrow c-blue" aria-hidden="true">→</span>}
             <span>{item}</span>
           </li>
@@ -146,13 +150,70 @@ export function Star({ children }) {
   )
 }
 
-// A line that starts with a blue arrow.
-export function Arrow({ color = 'blue', children }) {
+// A line that starts with an arrow (blue by default). symbol: → or ⇒.
+export function Arrow({ color = 'blue', symbol = '→', children }) {
   return (
     <p className="n-line">
-      <span className={`n-arrow c-${color}`} aria-hidden="true">→</span>
+      <span className={`n-arrow c-${color}`} aria-hidden="true">{symbol}</span>
       <span>{children}</span>
     </p>
+  )
+}
+
+// A line that starts with an orange dash, like "– Pişmanlık belirtir".
+export function Dash({ children }) {
+  return (
+    <p className="n-line">
+      <span className="n-arrow c-orange" aria-hidden="true">–</span>
+      <span>{children}</span>
+    </p>
+  )
+}
+
+// An example sentence with a green star and its Turkish meaning under it,
+// like "✱ The roads are wet ... ↳ Yollar ıslak ...".
+export function Sent({ en, tr }) {
+  return (
+    <div className="n-sent">
+      <p className="n-sent-en">
+        <span className="c-green" aria-hidden="true">✱</span>
+        <span>{en}</span>
+      </p>
+      {tr && (
+        <p className="n-sent-tr">
+          <span className="c-blue" aria-hidden="true">↳</span>
+          <span>{tr}</span>
+        </p>
+      )}
+    </div>
+  )
+}
+
+// A horizontal brace under one or more words, with a short label below,
+// like "must ⏟ present".
+export function Under({ items, label, dot = 'orange' }) {
+  return (
+    <div className="n-under">
+      <ul className="n-under-items">
+        {items.map((s, i) => (
+          <li key={i}>
+            <span className={`n-dot ${dot}`} aria-hidden="true" />
+            {s}
+          </li>
+        ))}
+      </ul>
+      <svg className="n-under-brace c-blue" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M2 2 C2 7 6 8 14 8 L42 8 C47 8 49 10 50 13 C51 10 53 8 58 8 L86 8 C94 8 98 7 98 2"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <span className="n-under-label">{label}</span>
+    </div>
   )
 }
 
