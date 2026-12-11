@@ -1,7 +1,7 @@
 // Notes: Modals. Copied from the handwritten pages in the same order:
 // left column (Ability, Possibility, Obligation, Advice, Habits,
 // Preferences, Expectation) and right column (Perfect Modals).
-import { Arrow, Dash, Dots, Group, PageTitle, Sent, Spark, Tense, U, Under } from './kit.jsx'
+import { Arrow, Dash, Dots, Group, Note, PageTitle, Sent, Spark, Tense, U, Under } from './kit.jsx'
 
 export default function Modallar() {
   return (
@@ -69,6 +69,7 @@ export default function Modallar() {
           items={['Would']}
           meanings={[<>Habits özelinde <U c="blue">used to</U> ile aynı şey.</>]}
         />
+        <Note>Would genelde tekrarlanan eylemler için kullanılır.</Note>
         <Group
           marker="dot"
           dot="orange"
@@ -151,8 +152,9 @@ export default function Modallar() {
 
       <Tense id="couldnt-have" color="purple" title="Couldn't / Can't have V3">
         <Dash>
-          Yapamazdı, edemezdi gibi geçmişte olamayacak yetkinlikler için kullanılır.{' '}
-          <U c="pink" nowrap>-mış olamazdı</U> çevirisi tercih edilebilir.
+          Yapamazdı, edemezdi gibi geçmişte olamayacak yetkinlikler için kullanılır. Geçmişteki
+          imkânsızlıklardan da bahseder. <U c="pink" nowrap>-mış olamazdı</U> çevirisi tercih
+          edilebilir.
         </Dash>
       </Tense>
 
@@ -171,6 +173,9 @@ export default function Modallar() {
         <Dash>
           <U c="pink" nowrap>-mış olamaz</U> çevirisi tercih edilir. Must have V3'ün olumsuzu.
         </Dash>
+        <Note>
+          Çok sık kullanılmaz. Daha çok <b>couldn't have V3</b> / <b>can't have V3</b> kullanılır.
+        </Note>
       </Tense>
 
       <Tense id="neednt-have" color="purple" title="Needn't have V3">
