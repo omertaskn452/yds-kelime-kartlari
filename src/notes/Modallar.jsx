@@ -9,21 +9,27 @@ export default function Modallar() {
       <PageTitle>Modals</PageTitle>
 
       <Tense id="ability" title="Ability Modals">
-        <Arrow color="orange">
-          <K>Can</K>
-          <span className="c-green"> : </span>
-          <U c="blue">Present zamanda</U> bir şeyin yapılabilir olduğunu söylerken kullanılır.
-        </Arrow>
-        <Arrow color="orange">
-          <K>Could</K>
-          <span className="c-green"> : </span>
-          <U c="blue">Past zamandaki</U> ability modalıdır.
-        </Arrow>
-        <Arrow color="orange">
-          <K>Be able to</K>
-          <span className="c-green"> : </span>
-          "Be" yapısından dolayı tüm zamanlarda çekimlenebilir.
-        </Arrow>
+        <p className="n-line">
+          <span>
+            <K>Can</K>
+            <span className="c-green"> : </span>
+            <U c="blue">Present zamanda</U> bir şeyin yapılabilir olduğunu söylerken kullanılır.
+          </span>
+        </p>
+        <p className="n-line">
+          <span>
+            <K>Could</K>
+            <span className="c-green"> : </span>
+            <U c="blue">Past zamandaki</U> ability modalıdır.
+          </span>
+        </p>
+        <p className="n-line">
+          <span>
+            <K>Be able to</K>
+            <span className="c-green"> : </span>
+            "Be" yapısından dolayı tüm zamanlarda çekimlenebilir.
+          </span>
+        </p>
       </Tense>
 
       <Tense id="possibility" title="Possibility Modals">
