@@ -145,6 +145,23 @@
     { "en": "particularly", "tr": "özellikle, başta olmak üzere" },
     { "en": "assert", "tr": ["iddia etmek, ileri sürmek", "hakkını savunmak"] },
     { "en": "discourse", "tr": "söylem, tartışma, konuşma" },
-    { "en": "dissolution", "tr": "fesih, dağılma, yok olma" }
+    { "en": "dissolution", "tr": "fesih, dağılma, yok olma" },
+    { "en": "precede", "tr": "önce gelmek, önce olmak, önünde gitmek" },
+    { "en": "exquisitely", "tr": ["zarifçe, incelikli bir şekilde, enfes bir şekilde", "aşırı derecede, şiddetle"] },
+    { "en": "wrought", "tr": "yol açtı, neden oldu, meydana getirdi (work fiilinin eski 2. ve 3. hâli)" },
+    { "en": "ferocious", "tr": "vahşi, yırtıcı, şiddetli" },
+    { "en": "endure", "tr": ["katlanmak, dayanmak, tahammül etmek", "sürmek, devam etmek, ayakta kalmak"] },
+    { "en": "shed", "tr": ["dökmek, çıkarıp atmak, kurtulmak", "ışık tutmak", "kulübe, hangar, sundurma"] },
+    { "en": "afflict", "tr": "acı vermek, sıkıntı vermek, musallat olmak" },
+    { "en": "faeces", "tr": "dışkı" },
+    { "en": "garner", "tr": "toplamak, elde etmek, kazanmak" },
+    { "en": "eradicate", "tr": "kökünü kurutmak, yok etmek, ortadan kaldırmak" },
+    { "en": "residual", "tr": "kalan, artan, geri kalan" },
+    { "en": "evaluate", "tr": "değerlendirmek, değer biçmek" },
+    { "en": "ferocity", "tr": "vahşet, vahşilik, gaddarlık" },
+    { "en": "accustomed", "tr": ["alışık, alışkın", "her zamanki, alışılmış"] },
+    { "en": "acclimate", "tr": "alışmak, alıştırmak, yeni ortama alışmak" },
+    { "en": "entice", "tr": "cezbetmek, ikna etmek, baştan çıkarmak" },
+    { "en": "sediment", "tr": "tortu, çökelti" }
   ]
 }
