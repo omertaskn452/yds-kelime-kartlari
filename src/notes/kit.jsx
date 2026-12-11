@@ -46,7 +46,7 @@ function Bullet({ kind }) {
 }
 
 // A key term that an explanation follows, like "Should" or "Used to":
-// orange and bold.
+// green and bold.
 export function K({ children }) {
   return <b className="n-key">{children}</b>
 }
