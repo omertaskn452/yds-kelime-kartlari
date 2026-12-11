@@ -38,6 +38,19 @@ export function Spark({ color = 'pink', size = 'normal' }) {
   )
 }
 
+// The mark before a list item: a colored dot, or an orange dash when
+// kind is "dash".
+function Bullet({ kind }) {
+  if (kind === 'dash') return <span className="n-bullet-dash c-orange" aria-hidden="true">–</span>
+  return <span className={`n-dot ${kind}`} aria-hidden="true" />
+}
+
+// A key term that an explanation follows, like "Should" or "Used to":
+// orange and bold.
+export function K({ children }) {
+  return <b className="n-key">{children}</b>
+}
+
 // Text with a colored pen underline. nowrap: keep it on one line, for short
 // suffixes like "-mış olabilir" that should not break after the dash.
 export function U({ c = 'pink', nowrap = false, children }) {
@@ -103,7 +116,7 @@ export function Group({ items, meanings, marker = 'dash', dot = 'green', brace =
         {items.map((item, i) => (
           <li key={i}>
             {marker === 'spark' && <Spark color="orange" size="small" />}
-            {marker === 'dot' && <span className={`n-dot ${dot}`} aria-hidden="true" />}
+            {marker === 'dot' && <Bullet kind={dot} />}
             {marker === 'arrow' && <span className="n-arrow c-blue" aria-hidden="true">→</span>}
             <span>{item}</span>
           </li>
@@ -197,7 +210,7 @@ export function Under({ items, label, dot = 'orange' }) {
       <ul className="n-under-items">
         {items.map((s, i) => (
           <li key={i}>
-            <span className={`n-dot ${dot}`} aria-hidden="true" />
+            <Bullet kind={dot} />
             {s}
           </li>
         ))}
@@ -244,13 +257,13 @@ export function Examples({ items }) {
   )
 }
 
-// Words with colored dots, in columns.
+// Words with colored dots (or orange dashes: color "dash"), in columns.
 export function Dots({ items, color = 'green' }) {
   return (
     <ul className="n-dots">
       {items.map((s, i) => (
         <li key={i}>
-          <span className={`n-dot ${color}`} aria-hidden="true" />
+          <Bullet kind={color} />
           <span>{s}</span>
         </li>
       ))}

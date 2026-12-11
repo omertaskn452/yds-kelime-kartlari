@@ -158,6 +158,8 @@
 .n-dot.orange { background: var(--pen-orange); }
 .n-dot.blue   { background: var(--pen-blue); }
 .n-dot.purple { background: var(--pen-purple); }
+.n-bullet-dash { flex: none; font-weight: 700; line-height: 1; }
+.note-sheet .n-key { color: var(--pen-orange); font-weight: 700; }
 /* The handwriting font draws its letters high in the line, so the icons
    are lifted a little to sit in the middle of the letters. */
 .n-spark { flex: none; width: 19px; height: 19px; margin-top: 2px; }

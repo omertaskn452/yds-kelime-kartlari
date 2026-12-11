@@ -1,7 +1,7 @@
 // Notes: Modals. Copied from the handwritten pages in the same order:
 // left column (Ability, Possibility, Obligation, Advice, Habits,
 // Preferences, Expectation) and right column (Perfect Modals).
-import { Arrow, Dash, Dots, Group, Note, PageTitle, Sent, Spark, Tense, U, Under } from './kit.jsx'
+import { Arrow, Dash, Dots, Group, K, Note, PageTitle, Sent, Spark, Tense, U, Under } from './kit.jsx'
 
 export default function Modallar() {
   return (
@@ -10,24 +10,24 @@ export default function Modallar() {
 
       <Tense id="ability" title="Ability Modals">
         <Arrow color="orange">
-          <U c="orange"><b>Can</b></U>
+          <K>Can</K>
           <span className="c-green"> : </span>
           <U c="blue">Present zamanda</U> bir şeyin yapılabilir olduğunu söylerken kullanılır.
         </Arrow>
         <Arrow color="orange">
-          <U c="orange"><b>Could</b></U>
+          <K>Could</K>
           <span className="c-green"> : </span>
           <U c="blue">Past zamandaki</U> ability modalıdır.
         </Arrow>
         <Arrow color="orange">
-          <U c="orange"><b>Be able to</b></U>
+          <K>Be able to</K>
           <span className="c-green"> : </span>
           "Be" yapısından dolayı tüm zamanlarda çekimlenebilir.
         </Arrow>
       </Tense>
 
       <Tense id="possibility" title="Possibility Modals">
-        <Dots color="orange" items={['Can', 'May', 'Could', 'Be likely to', 'Might']} />
+        <Dots color="dash" items={['Can', 'May', 'Could', 'Be likely to', 'Might']} />
         <Arrow symbol="⇒">
           Bunların hepsi olasılık belirtip, present zamandadır. "Be" çekiminden ötürü tüm
           zamanlarda kendine yer bulabilirler.
@@ -36,18 +36,18 @@ export default function Modallar() {
 
       <Tense id="obligation" title="Obligation Modals">
         <div className="n-unders">
-          <Under items={['must']} label="present" />
-          <Under items={['Have to', 'Need to']} label="Çekimlerine göre tüm zamanlar olabilir." />
+          <Under dot="dash" items={['must']} label="present" />
+          <Under dot="dash" items={['Have to', 'Need to']} label="Çekimlerine göre tüm zamanlar olabilir." />
         </div>
       </Tense>
 
       <Tense id="advice" title="Advice Modals">
-        <Group marker="dot" dot="orange" items={['Should / Ought to']} meanings={['-meli / -malı']} />
-        <Group marker="dot" dot="orange" items={['Must']} meanings={["Should'un bir tık üst versiyonu"]} />
+        <Group marker="dot" dot="dash" items={[<K>Should / Ought to</K>]} meanings={['-meli / -malı']} />
+        <Group marker="dot" dot="dash" items={[<K>Must</K>]} meanings={["Should'un bir tık üst versiyonu"]} />
         <Group
           marker="dot"
-          dot="orange"
-          items={['Had better']}
+          dot="dash"
+          items={[<K>Had better</K>]}
           meanings={[<>Yapsan iyi olur. <U c="blue">Present</U></>]}
         />
         <p className="n-line n-indent">
@@ -59,33 +59,33 @@ export default function Modallar() {
       <Tense id="habits" title="Habits">
         <Group
           marker="dot"
-          dot="orange"
-          items={['Used to']}
+          dot="dash"
+          items={[<K>Used to</K>]}
           meanings={[<>Önceden yapardım, artık yapmıyorum. <U c="blue">Past</U> için kullanılır.</>]}
         />
         <Group
           marker="dot"
-          dot="orange"
-          items={['Would']}
+          dot="dash"
+          items={[<K>Would</K>]}
           meanings={[<>Habits özelinde <U c="blue">used to</U> ile aynı şey.</>]}
         />
         <Note>Would genelde tekrarlanan eylemler için kullanılır.</Note>
         <Group
           marker="dot"
-          dot="orange"
-          items={['Get used to']}
+          dot="dash"
+          items={[<K>Get used to</K>]}
           meanings={['Bir şeye alışmak. Zamanla alışmak. Çoğunlukla present ama her şey olur.']}
         />
       </Tense>
 
       <Tense id="preferences" title="Preferences">
-        <Dots color="orange" items={['Would prefer', 'Would rather', 'Prefer']} />
+        <Dots color="dash" items={['Would prefer', 'Would rather', 'Prefer']} />
       </Tense>
 
       <Tense id="expectation" title="Expectation">
         <Group
           marker="dot"
-          dot="orange"
+          dot="dash"
           items={['Be to', 'Be supposed to']}
           meanings={['Beklenti (tüm zamanlar çekimli)']}
         />
