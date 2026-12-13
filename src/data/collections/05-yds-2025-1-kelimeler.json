@@ -172,6 +172,8 @@
     { "en": "dignity", "tr": "onur, haysiyet, saygınlık, ağırbaşlılık" },
     { "en": "sanctity", "tr": "kutsallık, dokunulmazlık" },
     { "en": "arbitrate", "tr": "hakemlik yapmak, arabuluculuk yapmak, anlaşmazlığı çözümlemek" },
-    { "en": "agony", "tr": "ıstırap, şiddetli acı, acı çekme" }
+    { "en": "agony", "tr": "ıstırap, şiddetli acı, acı çekme" },
+    { "en": "obligation", "tr": "yükümlülük, zorunluluk, mecburiyet" },
+    { "en": "obliteration", "tr": "yok etme, silme, tahrip etme" }
   ]
 }
