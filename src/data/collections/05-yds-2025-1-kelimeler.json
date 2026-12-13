@@ -162,6 +162,16 @@
     { "en": "accustomed", "tr": ["alışık, alışkın", "her zamanki, alışılmış"] },
     { "en": "acclimate", "tr": "alışmak, alıştırmak, yeni ortama alışmak" },
     { "en": "entice", "tr": "cezbetmek, ikna etmek, baştan çıkarmak" },
-    { "en": "sediment", "tr": "tortu, çökelti" }
+    { "en": "sediment", "tr": "tortu, çökelti" },
+    { "en": "impulse", "tr": "dürtü, ani istek, itki" },
+    { "en": "squander", "tr": "israf etmek, boşa harcamak, çarçur etmek" },
+    { "en": "superstition", "tr": "batıl inanç, hurafe, boş inanç" },
+    { "en": "bodice", "tr": "elbisenin üst kısmı, korse" },
+    { "en": "cling", "tr": ["tutunmak, sarılmak, yapışmak", "bağlanmak, sadık kalmak"] },
+    { "en": "deprive", "tr": "yoksun bırakmak, mahrum etmek" },
+    { "en": "dignity", "tr": "onur, haysiyet, saygınlık, ağırbaşlılık" },
+    { "en": "sanctity", "tr": "kutsallık, dokunulmazlık" },
+    { "en": "arbitrate", "tr": "hakemlik yapmak, arabuluculuk yapmak, anlaşmazlığı çözümlemek" },
+    { "en": "agony", "tr": "ıstırap, şiddetli acı, acı çekme" }
   ]
 }
