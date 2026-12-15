@@ -175,6 +175,8 @@
     { "en": "agony", "tr": "ıstırap, acı, acı çekme" },
     { "en": "obligation", "tr": "yükümlülük, zorunluluk, mecburiyet" },
     { "en": "obliteration", "tr": "yok etme, silme, tahrip etme" },
-    { "en": "prevail", "tr": ["hüküm sürmek, yaygın olmak, hakim olmak", "galip gelmek, üstün gelmek, baskın çıkmak"] }
+    { "en": "prevail", "tr": ["hüküm sürmek, yaygın olmak, hakim olmak", "galip gelmek, üstün gelmek, baskın çıkmak"] },
+    { "en": "oversee", "tr": "denetlemek, gözetmek, nezaret etmek" },
+    { "en": "overlook", "tr": ["gözden kaçırmak, göz ardı etmek", "göz yummak, görmezden gelmek", "nazır olmak, yukarıdan bakmak (bina/manzara)"] }
   ]
 }
