@@ -178,6 +178,26 @@
     { "en": "prevail", "tr": ["hüküm sürmek, yaygın olmak, hakim olmak", "galip gelmek, üstün gelmek, baskın çıkmak"] },
     { "en": "oversee", "tr": "denetlemek, gözetmek" },
     { "en": "overlook", "tr": ["gözden kaçırmak, göz ardı etmek", "göz yummak, görmezden gelmek", "yukarıdan bakmak (bina/manzara)"] },
-    { "en": "feasible", "tr": "uygulanabilir, yapılabilir, gerçekleştirilebilir" }
+    { "en": "feasible", "tr": "uygulanabilir, yapılabilir, gerçekleştirilebilir" },
+    { "en": "curricular", "tr": "müfredatla ilgili, müfredata ait" },
+    { "en": "sentiment", "tr": "duygu, düşünce, duygusallık" },
+    { "en": "feral", "tr": "yabani, vahşileşmiş, evcil olmaktan çıkmış" },
+    { "en": "verbal", "tr": "sözlü, sözel" },
+    { "en": "just as", "tr": ["tıpkı ... gibi, nasıl ki", "tam o anda, -iken"] },
+    { "en": "enact", "tr": "yasalaştırmak, yasa çıkarmak, yürürlüğe sokmak" },
+    { "en": "affluent", "tr": "varlıklı, zengin, refah içinde" },
+    { "en": "incentive", "tr": "teşvik, özendirme, güdü" },
+    { "en": "deficient", "tr": "eksik, yetersiz, noksan" },
+    { "en": "famine", "tr": "kıtlık, açlık" },
+    { "en": "futile", "tr": "boşuna, nafile, beyhude" },
+    { "en": "contamination", "tr": "kirlenme, bulaşma, kirletme" },
+    { "en": "doorknob", "tr": "kapı kolu, kapı topuzu" },
+    { "en": "intimacy", "tr": "yakınlık, samimiyet, mahremiyet" },
+    { "en": "prone", "tr": "yatkın, eğilimli, meyilli" },
+    { "en": "inflammation", "tr": "iltihap, iltihaplanma" },
+    { "en": "renaissance", "tr": ["Rönesans dönemi", "yeniden doğuş, canlanma, uyanış"] },
+    { "en": "curtail", "tr": "sınırlamak, kısaltmak, azaltmak" },
+    { "en": "decisive", "tr": ["belirleyici, kesin, sonuca götüren", "kararlı"] },
+    { "en": "overt", "tr": "açık, aleni, aşikar" }
   ]
 }
