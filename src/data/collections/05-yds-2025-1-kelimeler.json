@@ -224,6 +224,17 @@
     { "en": "meticulous", "tr": "titiz, özenli, çok dikkatli" },
     { "en": "conspicuous", "tr": "göze çarpan, dikkat çekici, bariz" },
     { "en": "profound", "tr": ["derin, büyük, köklü", "bilgili, bilge, engin"] },
-    { "en": "surge", "tr": ["ani artış, ani yükselme, patlama", "aniden yükselmek, artmak, akın akın gitmek"] }
+    { "en": "surge", "tr": ["ani artış, ani yükselme, patlama", "aniden yükselmek, artmak, akın akın gitmek"] },
+    { "en": "strain", "tr": ["baskı, gerginlik, yük", "tür, varyant (bitki/hastalık)", "zorlamak, germek, incitmek"] },
+    { "en": "elicit", "tr": "ortaya çıkarmak, (bilgi) koparmak, yol açmak" },
+    { "en": "covert", "tr": "gizli, örtülü, saklı" },
+    { "en": "course", "tr": ["gidişat, seyir, süreç", "yol, rota, izlenen yol", "kurs, ders"] },
+    { "en": "solidarity", "tr": "dayanışma, birlik, beraberlik" },
+    { "en": "adorn", "tr": "süslemek, bezemek, güzelleştirmek" },
+    { "en": "cultivate", "tr": ["yetiştirmek, ekip biçmek, (toprağı) işlemek", "geliştirmek, oluşturmak, beslemek"] },
+    { "en": "precedence", "tr": "öncelik, üstünlük" },
+    { "en": "closure", "tr": "kapanma, kapatma, kapanış" },
+    { "en": "devote", "tr": "adamak, ayırmak, kendini vermek" },
+    { "en": "carry out", "tr": "yerine getirmek, yürütmek, gerçekleştirmek" }
   ]
 }
