@@ -198,6 +198,13 @@
     { "en": "renaissance", "tr": ["Rönesans dönemi", "yeniden doğuş, canlanma, uyanış"] },
     { "en": "curtail", "tr": "sınırlamak, kısaltmak, azaltmak" },
     { "en": "decisive", "tr": ["belirleyici, kesin, sonuca götüren", "kararlı"] },
-    { "en": "overt", "tr": "açık, aleni, aşikar" }
+    { "en": "overt", "tr": "açık, aleni, aşikar" },
+    { "en": "reluctant", "tr": "isteksiz, gönülsüz, tereddütlü" },
+    { "en": "as if", "tr": "sanki, -mış gibi" },
+    { "en": "prominent", "tr": ["önde gelen, tanınmış, ünlü", "belirgin, göze çarpan"] },
+    { "en": "perceive", "tr": ["algılamak, görmek, anlamak", "fark etmek, farkına varmak, sezmek"] },
+    { "en": "proponent", "tr": "savunucu, destekçi, taraftar" },
+    { "en": "deviant", "tr": "sapkın, anormal, normlardan sapan" },
+    { "en": "dissuade from", "tr": "vazgeçirmek, caydırmak" }
   ]
 }
