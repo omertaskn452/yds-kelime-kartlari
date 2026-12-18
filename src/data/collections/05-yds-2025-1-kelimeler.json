@@ -205,6 +205,25 @@
     { "en": "perceive", "tr": ["algılamak, görmek, anlamak", "fark etmek, farkına varmak, sezmek"] },
     { "en": "proponent", "tr": "savunucu, destekçi, taraftar" },
     { "en": "deviant", "tr": "sapkın, anormal, normlardan sapan" },
-    { "en": "dissuade from", "tr": "vazgeçirmek, caydırmak" }
+    { "en": "dissuade from", "tr": "vazgeçirmek, caydırmak" },
+    { "en": "patronise", "tr": ["küçük görmek, büyüklük taslamak", "desteklemek, himaye etmek"] },
+    { "en": "prevalent", "tr": "yaygın, sık rastlanan, hakim" },
+    { "en": "recollection", "tr": "hatırlama, anımsama, anı" },
+    { "en": "impartial", "tr": "tarafsız, yansız, adil" },
+    { "en": "treacherous", "tr": ["hain, kalleş, güvenilmez", "tehlikeli (yol, arazi vb.)"] },
+    { "en": "instil", "tr": "aşılamak, yavaş yavaş öğretmek" },
+    { "en": "across the board", "tr": "herkesi kapsayan, geniş kapsamlı, herkese eşit" },
+    { "en": "nail down", "tr": ["kararlaştırmak, sonuca ulaşmak, saptamak", "çivilemek, çiviyle sabitlemek"] },
+    { "en": "exacerbate", "tr": "kötüleştirmek, şiddetlendirmek, ağırlaştırmak" },
+    { "en": "undermine", "tr": "baltalamak, zayıflatmak, sarsmak" },
+    { "en": "bolster", "tr": "desteklemek, güçlendirmek, moral vermek" },
+    { "en": "curb", "tr": ["dizginlemek, frenlemek, sınırlamak", "engel, kontrol, fren"] },
+    { "en": "ascertain", "tr": "aslını öğrenmek, tespit etmek, saptamak" },
+    { "en": "stem from", "tr": "-den kaynaklanmak, -den ileri gelmek" },
+    { "en": "elusive", "tr": "bulunması zor, zor elde edilen, tanımlanması zor" },
+    { "en": "meticulous", "tr": "titiz, özenli, çok dikkatli" },
+    { "en": "conspicuous", "tr": "göze çarpan, dikkat çekici, bariz" },
+    { "en": "profound", "tr": ["derin, büyük, köklü", "bilgili, bilge, engin"] },
+    { "en": "surge", "tr": ["ani artış, ani yükselme, patlama", "aniden yükselmek, artmak, akın akın gitmek"] }
   ]
 }
