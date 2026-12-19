@@ -2,7 +2,7 @@
   "name": "YDS Sınav Kelimeleri",
   "description": "Geçmiş YDS sınavlarından kelimeler (2025/1, 2024 Kasım, Sınav 3)",
   "words": [
-    { "en": "compulsion", "tr": "zorlama, baskı, mecburiyet" },
+    { "en": "compulsion", "tr": ["zorlama, baskı, mecburiyet", "dürtü, dayanılmaz istek, takıntı"] },
     { "en": "fluctuation", "tr": "dalgalanma, değişkenlik" },
     { "en": "fallacy", "tr": "yanılgı, safsata" },
     { "en": "ramification", "tr": "sonuç, olumsuz sonuç" },
